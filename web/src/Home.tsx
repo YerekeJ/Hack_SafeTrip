@@ -3,10 +3,11 @@ import Art from './Art';
 import { dict } from './i18n';
 import { t001 } from './mocks';
 import { places, type Place } from './places';
-import type { Lang } from './types';
+import type { Lang, SavedTrip } from './types';
 import { ui, type Page } from './ui';
 
-export default function Home({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
+export default function Home({ lang, go, latest, openTrip, create }:
+  { lang: Lang; go: (p: Page) => void; latest?: SavedTrip; openTrip: (t: SavedTrip | null) => void; create: (place?: string) => void }) {
   const t = ui[lang];
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<'all' | Place['kind']>('all');
@@ -44,12 +45,19 @@ export default function Home({ lang, go }: { lang: Lang; go: (p: Page) => void }
       )}
 
       <div className="row-head"><h3>{t.myTrip}</h3><button className="text" onClick={() => go('trips')}>{t.all}</button></div>
-      <button className="trip" onClick={() => go('risk')}>
-        <span className="trip-risk">⛔ {dict[lang].level[t001.risk]}</span>
-        <strong>{t.sample} {t001.trip_id}</strong>
-        <span>{seg.id}, {seg.distance_km} {dict[lang].km}, {seg.drive_min} {dict[lang].min}</span>
-        <span className="muted">{dict[lang].mitigations.fuel_at_start}</span>
-      </button>
+      {latest ? (
+        <button className={`trip ${latest.result.risk}`} onClick={() => openTrip(latest)}>
+          <span className="trip-risk">{dict[lang].level[latest.result.risk]}</span>
+          <strong>{latest.title[lang]}</strong>
+          <span className="muted">{latest.input.days[0].start_at.slice(0, 16).replace('T', ' ')}</span>
+        </button>
+      ) : (
+        <button className="trip red" onClick={() => openTrip(null)}>
+          <span className="trip-risk">{dict[lang].level[t001.risk]}</span>
+          <strong>{t.sample} {t001.trip_id}</strong>
+          <span>{seg.id}, {seg.distance_km} {dict[lang].km}, {seg.drive_min} {dict[lang].min}</span>
+        </button>
+      )}
 
       <div className="row-head"><h3>{t.before}</h3></div>
       <div className="checks">{t.tips.map((x) => (
@@ -64,7 +72,7 @@ export default function Home({ lang, go }: { lang: Lang; go: (p: Page) => void }
             <h2>{open.name[lang]}</h2>
             <ul>{open.facts[lang].map((f) => <li key={f}>{f}</li>)}</ul>
             <p className="muted">{t.source}: <a href={open.source} target="_blank" rel="noreferrer">{open.sourceName}</a>, {open.date}</p>
-            <button className="primary" onClick={() => go('create')}>{t.newTrip}</button>
+            <button className="primary" onClick={() => { const id = open.id === 'beket' ? 'beket' : open.id; setOpen(null); create(id); }}>{t.newTrip}</button>
           </div>
         </dialog>
       )}

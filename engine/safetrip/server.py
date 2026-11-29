@@ -5,11 +5,13 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from .assess import assess_trip
 from .graph import Graph
+from .mitigations import load as load_mitigations
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 STATIC = os.environ.get("SAFETRIP_STATIC", os.path.join(ROOT, "web", "dist"))
 GRAPH_PATH = os.environ.get("SAFETRIP_GRAPH") or next(
     p for p in (os.path.join(ROOT, "data", "geo", "roads.geojson"),
+                os.path.join(ROOT, "data", "geo", "demo_mangystau.geojson"),
                 os.path.join(ROOT, "data", "geo", "sample_t001.geojson")) if os.path.exists(p))
 GRAPH = Graph.load(GRAPH_PATH)
 
@@ -29,6 +31,11 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/health":
             return self._json(200, {"ok": True, "graph": os.path.basename(GRAPH_PATH)})
+        if self.path == "/api/nodes":
+            ids = sorted(set(GRAPH.out) | {e.to for e in GRAPH.edges.values()})
+            return self._json(200, [{"id": i, **GRAPH.nodes.get(i, {"name": None, "type": None})} for i in ids])
+        if self.path == "/api/mitigations":
+            return self._json(200, {k: {l: v[f"text_{l}"] for l in ("ru", "kk", "en")} for k, v in load_mitigations().items()})
         if not self.path.startswith("/api/") and not os.path.exists(os.path.join(STATIC, self.path.split("?")[0].lstrip("/"))):
             self.path = "/index.html"  # маршруты одностраничного приложения
         return super().do_GET()

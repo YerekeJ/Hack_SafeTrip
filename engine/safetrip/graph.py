@@ -31,7 +31,8 @@ class Edge:
 
 
 class Graph:
-    def __init__(self, edges, coords):
+    def __init__(self, edges, coords, nodes=None):
+        self.nodes = nodes or {}  # node -> {"name": {...}, "type": ...}
         self.edges = {e.id: e for e in edges}
         self.out = {}
         for e in edges:
@@ -42,12 +43,13 @@ class Graph:
     def load(cls, path):
         with open(path, encoding="utf-8") as f:
             gj = json.load(f)
-        edges, coords = [], {}
+        edges, coords, nodes = [], {}, {}
         for feat in gj.get("features", []):
             p = feat.get("properties") or {}
             if "from" not in p:
                 if p.get("node_id") and (feat.get("geometry") or {}).get("type") == "Point":
                     coords[str(p["node_id"])] = tuple(feat["geometry"]["coordinates"][:2])
+                    nodes[str(p["node_id"])] = {"name": p.get("name"), "type": p.get("type")}
                 continue
             e = Edge(p)
             edges.append(e)
@@ -55,7 +57,7 @@ class Graph:
             if geom.get("type") == "LineString" and len(geom.get("coordinates", [])) >= 2:
                 coords.setdefault(e.frm, tuple(geom["coordinates"][0][:2]))
                 coords.setdefault(e.to, tuple(geom["coordinates"][-1][:2]))
-        return cls(edges, coords)
+        return cls(edges, coords, nodes)
 
     def shortest(self, src, dst):
         """Кратчайший по длине путь; при равной длине — лексикографически первая последовательность ID рёбер."""

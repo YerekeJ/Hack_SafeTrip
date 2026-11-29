@@ -26,6 +26,9 @@ def _get(d, path):
 def _required_missing(trip):
     req = ["days", "vehicle.drive", "vehicle.full_range_km", "vehicle.fuel_fraction", "vehicles", "people", "water_l", "weather"]
     missing = [p for p in req if _get(trip, p) is None]
+    w = trip.get("weather")
+    if isinstance(w, dict):
+        missing += [f"weather.{k}" for k in ("temp_c", "gust_m_s", "rain_72h_mm") if w.get(k) is None]
     for i, day in enumerate(trip.get("days") or []):
         for k in ("day", "nodes", "start_at"):
             if day.get(k) in (None, "", []):

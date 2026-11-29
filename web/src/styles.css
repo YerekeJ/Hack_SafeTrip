@@ -68,3 +68,32 @@ dialog::backdrop{background:#061c2b99} dialog>.art{height:170px}
 .primary{width:100%;min-height:50px;margin:0;border:0;border-radius:25px;background:#0f3d5c;color:#fff;font-weight:800}
 .top .lang{display:grid;place-items:center;padding:0}
 .hero-text{background:linear-gradient(#0f3d5c 0,#0f3d5cd9 38%,#0f3d5c00 68%)}
+
+/* Создать поездку, мои поездки, результат */
+.create fieldset{border:0;margin:0 0 12px;padding:16px;background:#fff;border-radius:18px}
+.create legend{padding:0;font-weight:800;font-size:17px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#3d4f5a;margin-bottom:12px}
+.field select,.field input:not([type=range]),.field-input{min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:#102a3a;border:1px solid #c5d3da;border-radius:12px;background:#fff;width:100%}
+.field input[type=range]{width:100%;accent-color:#0f3d5c;min-height:32px}
+.toggle{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px} .toggle input{width:22px;height:22px;accent-color:#0f3d5c}
+.hint{margin:0 0 8px;font-size:13px;color:#5c6f7a;clear:both}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.segmented button{margin:0;min-height:46px;border-radius:12px;border:1px solid #c5d3da;font-weight:700}
+.segmented button[aria-checked=true]{background:#0f3d5c;color:#fff;border-color:#0f3d5c}
+.stepper{display:grid;grid-template-columns:1fr 48px 44px 48px;align-items:center;gap:4px;min-height:52px}
+.stepper button{margin:0;width:48px;height:44px;border-radius:12px;font-size:22px} .stepper button:disabled{opacity:.35}
+.stepper output{text-align:center;font-weight:800;font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px} .grid3 .field{margin:0}
+.submit{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));box-shadow:0 6px 18px #0f3d5c55}
+.submit:disabled{opacity:.6}
+.notice{background:#fff3e0;border-left:4px solid #e3a21a;padding:12px 14px;border-radius:8px}
+.trip-title{font-weight:800;font-size:18px;margin:0 2px 10px}
+.trip.yellow{border-left-color:#e3a21a} .trip.yellow .trip-risk{color:#8a5a00}
+.trip.green{border-left-color:#1e6b45} .trip.green .trip-risk{color:#1e6b45}
+.trip.insufficient_data{border-left-color:#8a99a3} .trip.insufficient_data .trip-risk{color:#5c6f7a}
+.trip-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.trip-list li{position:relative} .trip-list .del{position:absolute;top:10px;right:8px;font-size:13px}
+.empty-state{background:#fff;border-radius:18px;padding:24px 20px;text-align:center}
+.todo{border:2px solid #0f3d5c} .todo li{margin-bottom:6px}
+.factor+.factor{border-top:1px solid #e3eaed;margin-top:12px;padding-top:12px}
+.create fieldset{min-width:0} .create{min-width:0}

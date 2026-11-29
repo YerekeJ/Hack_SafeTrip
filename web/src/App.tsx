@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
+import { deleteTrip, fetchMitigations, fetchNodes, loadTrips, saveTrip } from './api';
+import CreateTrip from './CreateTrip';
 import Home from './Home';
+import Trips from './Trips';
 import { dict } from './i18n';
 import { t001 } from './mocks';
 import RiskScreen from './RiskScreen';
-import type { Lang } from './types';
+import type { GraphNode, L10n, Lang, SavedTrip } from './types';
 import { ui, type Page } from './ui';
 
 const icons: Record<string, string> = {
@@ -20,6 +23,17 @@ export default function App() {
   const [page, setPage] = useState<Page>('home');
   const [online, setOnline] = useState(navigator.onLine);
   const t = ui[lang];
+  const [trips, setTrips] = useState<SavedTrip[]>(loadTrips);
+  const [current, setCurrent] = useState<SavedTrip | null>(null);
+  const [preset, setPreset] = useState<string | undefined>();
+  const [nodes, setNodes] = useState<GraphNode[]>([]);
+  const [texts, setTexts] = useState<Record<string, L10n>>({});
+  useEffect(() => {
+    fetchNodes().then(setNodes).catch(() => {});
+    fetchMitigations().then(setTexts).catch(() => {});
+  }, []);
+  const openTrip = (tr: SavedTrip | null) => { setCurrent(tr); setPage('risk'); };
+  const create = (place?: string) => { setPreset(place); setPage('create'); };
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
@@ -43,9 +57,13 @@ export default function App() {
         </div>
       </header>
 
-      {page === 'home' && <Home lang={lang} go={setPage} />}
-      {page === 'risk' && <RiskScreen result={t001} lang={lang} />}
-      {page !== 'home' && page !== 'risk' && (
+      {page === 'home' && <Home lang={lang} go={setPage} latest={trips[0]} openTrip={openTrip} create={create} />}
+      {page === 'risk' && (current
+        ? <RiskScreen result={current.result} lang={lang} title={current.title[lang]} nodes={nodes} texts={texts} />
+        : <RiskScreen result={t001} lang={lang} title={`${dict[lang].demo} T-001`} texts={texts} />)}
+      {page === 'create' && <CreateTrip lang={lang} preset={preset} onDone={(tr) => { setTrips(saveTrip(tr)); openTrip(tr); }} />}
+      {page === 'trips' && <Trips lang={lang} trips={trips} open={openTrip} create={() => create()} remove={(id) => setTrips(deleteTrip(id))} />}
+      {!['home', 'risk', 'create', 'trips'].includes(page) && (
         <section className="card">
           <p>{t.soon}</p>
           {page === 'sos' && <p><a className="call" href="tel:112">{t.call}</a></p>}
@@ -55,11 +73,11 @@ export default function App() {
 
       <footer>{dict[lang].changes}<br />{dict[lang].dataDate}: {dict[lang].noDate}</footer>
 
-      {page !== 'assistant' && (
+      {page !== 'assistant' && page !== 'create' && (
         <button className="fab" aria-label={t.assistant} onClick={() => setPage('assistant')}>✦</button>
       )}
       <nav className="tabs">{tabs.map((p) => (
-        <button key={p} className={p === 'create' ? 'plus' : ''} aria-current={p === page ? 'page' : undefined} onClick={() => setPage(p)}>
+        <button key={p} className={p === 'create' ? 'plus' : ''} aria-current={p === page ? 'page' : undefined} onClick={() => (p === 'create' ? create() : setPage(p))}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[p]} /></svg>
           <span>{t[p]}</span>
         </button>

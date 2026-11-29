@@ -176,6 +176,10 @@ class Other(unittest.TestCase):
         r = assess_trip(trip, T001_GRAPH)
         self.assertEqual((r["risk"], r["missing"]), ("insufficient_data", ["vehicle.fuel_fraction"]))
 
+    def test_missing_weather_value(self):
+        r = assess_trip(t001(weather={"temp_c": 18, "gust_m_s": None, "rain_72h_mm": 0}), T001_GRAPH)
+        self.assertEqual((r["risk"], r["missing"]), ("insufficient_data", ["weather.gust_m_s"]))
+
     def test_tie_lexicographic(self):
         g = graph(edge("b2", "A", "B", 5), edge("a1", "A", "B", 5))
         trip = t001(days=[{"day": 1, "nodes": ["A", "B"], "start_at": "2026-11-28T09:00:00+05:00"}])

@@ -1,0 +1,507 @@
+{
+"type": "FeatureCollection",
+"name": "demo_mangystau",
+"note": "Учебный граф для демо. Расстояния приблизительные по путеводителям, координаты приблизительные. Заменяется графом из OSM.",
+"features": [
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.17,
+43.65
+]
+},
+"properties": {
+"node_id": "aktau",
+"name": {
+"ru": "Актау",
+"kk": "Ақтау",
+"en": "Aktau"
+},
+"type": "settlement",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+52.86,
+43.34
+]
+},
+"properties": {
+"node_id": "zhanaozen",
+"name": {
+"ru": "Жанаозен",
+"kk": "Жаңаөзен",
+"en": "Zhanaozen"
+},
+"type": "settlement",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+53.6,
+43.45
+]
+},
+"properties": {
+"node_id": "tuz_turn",
+"name": {
+"ru": "Съезд на Тузбаир",
+"kk": "Тұзбайыр бұрылысы",
+"en": "Tuzbair turnoff"
+},
+"type": "junction",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+53.75,
+43.25
+]
+},
+"properties": {
+"node_id": "tuzbair",
+"name": {
+"ru": "Тузбаир",
+"kk": "Тұзбайыр",
+"en": "Tuzbair"
+},
+"type": "nature",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+54.2,
+43.42
+]
+},
+"properties": {
+"node_id": "boz_turn",
+"name": {
+"ru": "Съезд на Бозжыру",
+"kk": "Бозжыра бұрылысы",
+"en": "Bozzhyra turnoff"
+},
+"type": "junction",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+54.25,
+43.4
+]
+},
+"properties": {
+"node_id": "bozzhyra",
+"name": {
+"ru": "Бозжыра",
+"kk": "Бозжыра",
+"en": "Bozzhyra"
+},
+"type": "nature",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+54.4,
+43.35
+]
+},
+"properties": {
+"node_id": "boz_view",
+"name": {
+"ru": "Смотровые Бозжыры",
+"kk": "Бозжыра қарау алаңдары",
+"en": "Bozzhyra viewpoints"
+},
+"type": "camp",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+54.1,
+43.1
+]
+},
+"properties": {
+"node_id": "beket",
+"name": {
+"ru": "Бекет-Ата",
+"kk": "Бекет ата",
+"en": "Beket-Ata"
+},
+"type": "sacred",
+"approx": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.17,
+43.65
+],
+[
+52.86,
+43.34
+]
+]
+},
+"properties": {
+"id": "aktau__zhanaozen",
+"from": "aktau",
+"to": "zhanaozen",
+"length_km": 150,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.86,
+43.34
+],
+[
+51.17,
+43.65
+]
+]
+},
+"properties": {
+"id": "zhanaozen__aktau",
+"from": "zhanaozen",
+"to": "aktau",
+"length_km": 150,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.86,
+43.34
+],
+[
+53.6,
+43.45
+]
+]
+},
+"properties": {
+"id": "zhanaozen__tuz_turn",
+"from": "zhanaozen",
+"to": "tuz_turn",
+"length_km": 80,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.6,
+43.45
+],
+[
+52.86,
+43.34
+]
+]
+},
+"properties": {
+"id": "tuz_turn__zhanaozen",
+"from": "tuz_turn",
+"to": "zhanaozen",
+"length_km": 80,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.6,
+43.45
+],
+[
+53.75,
+43.25
+]
+]
+},
+"properties": {
+"id": "tuz_turn__tuzbair",
+"from": "tuz_turn",
+"to": "tuzbair",
+"length_km": 40,
+"surface": "dirt",
+"sor": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.75,
+43.25
+],
+[
+53.6,
+43.45
+]
+]
+},
+"properties": {
+"id": "tuzbair__tuz_turn",
+"from": "tuzbair",
+"to": "tuz_turn",
+"length_km": 40,
+"surface": "dirt",
+"sor": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.86,
+43.34
+],
+[
+54.2,
+43.42
+]
+]
+},
+"properties": {
+"id": "zhanaozen__boz_turn",
+"from": "zhanaozen",
+"to": "boz_turn",
+"length_km": 115,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.2,
+43.42
+],
+[
+52.86,
+43.34
+]
+]
+},
+"properties": {
+"id": "boz_turn__zhanaozen",
+"from": "boz_turn",
+"to": "zhanaozen",
+"length_km": 115,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.2,
+43.42
+],
+[
+54.25,
+43.4
+]
+]
+},
+"properties": {
+"id": "boz_turn__bozzhyra",
+"from": "boz_turn",
+"to": "bozzhyra",
+"length_km": 5,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.25,
+43.4
+],
+[
+54.2,
+43.42
+]
+]
+},
+"properties": {
+"id": "bozzhyra__boz_turn",
+"from": "bozzhyra",
+"to": "boz_turn",
+"length_km": 5,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.25,
+43.4
+],
+[
+54.4,
+43.35
+]
+]
+},
+"properties": {
+"id": "bozzhyra__boz_view",
+"from": "bozzhyra",
+"to": "boz_view",
+"length_km": 60,
+"surface": "offroad",
+"offroad": true,
+"requires_4wd": true,
+"no_coverage": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.4,
+43.35
+],
+[
+54.25,
+43.4
+]
+]
+},
+"properties": {
+"id": "boz_view__bozzhyra",
+"from": "boz_view",
+"to": "bozzhyra",
+"length_km": 60,
+"surface": "offroad",
+"offroad": true,
+"requires_4wd": true,
+"no_coverage": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.86,
+43.34
+],
+[
+54.1,
+43.1
+]
+]
+},
+"properties": {
+"id": "zhanaozen__beket",
+"from": "zhanaozen",
+"to": "beket",
+"length_km": 135,
+"surface": "grader",
+"no_coverage": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.1,
+43.1
+],
+[
+52.86,
+43.34
+]
+]
+},
+"properties": {
+"id": "beket__zhanaozen",
+"from": "beket",
+"to": "zhanaozen",
+"length_km": 135,
+"surface": "grader",
+"no_coverage": true,
+"open_terrain": true
+}
+}
+]
+}
