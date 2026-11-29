@@ -3,7 +3,7 @@ import Art, { artFor } from './Art';
 import { byDanger } from './explain';
 import { dict } from './i18n';
 import { t001 } from './mocks';
-import { fetchPlaces, field, matches, placeName, type KbPlace } from './places';
+import { fetchPlaces, field, fieldOrRu, GENERAL_RULES, GENERAL_RULES_SOURCE, matches, placeName, type KbPlace } from './places';
 import type { Lang, SavedTrip } from './types';
 import { ui, type Page } from './ui';
 
@@ -11,13 +11,13 @@ export default function Home({ lang, go, latest, openTrip, create }:
   { lang: Lang; go: (p: Page) => void; latest?: SavedTrip; openTrip: (t: SavedTrip | null) => void; create: (place?: string) => void }) {
   const t = ui[lang];
   const [query, setQuery] = useState('');
-  const [kind, setKind] = useState<'all' | 'nature' | 'sacred' | 'settlement'>('all');
+  const [kind, setKind] = useState<'all' | 'nature' | 'sacred' | 'museum' | 'settlement'>('all');
   const [open, setOpen] = useState<KbPlace | null>(null);
   const [places, setPlaces] = useState<KbPlace[] | null>(null);
   useEffect(() => { fetchPlaces().then(setPlaces).catch(() => setPlaces([])); }, []);
   const seg = t001.segments[0];
   const shown = (places ?? []).filter((p) => (kind === 'all' || p.type === kind) && matches(p, query));
-  const label = (p: KbPlace) => ({ sacred: t.kinds.sacred, nature: t.kinds.nature, settlement: t.kinds.settlement } as Record<string, string>)[p.type] ?? '';
+  const label = (p: KbPlace) => ({ sacred: t.kinds.sacred, nature: t.kinds.nature, museum: t.kinds.museum, settlement: t.kinds.settlement } as Record<string, string>)[p.type] ?? '';
 
   return (
     <>
@@ -31,7 +31,7 @@ export default function Home({ lang, go, latest, openTrip, create }:
       <input className="search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} aria-label={t.search} />
 
       <div className="row-head"><h3>{t.places}</h3></div>
-      <div className="chips">{(['all', 'nature', 'sacred', 'settlement'] as const).map((k) => (
+      <div className="chips">{(['all', 'sacred', 'nature', 'museum', 'settlement'] as const).map((k) => (
         <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{t.kinds[k]}</button>
       ))}</div>
       {places === null ? <p className="muted">…</p> : shown.length === 0 ? <p className="empty">{t.notFound}</p> : (
@@ -76,12 +76,15 @@ export default function Home({ lang, go, latest, openTrip, create }:
           <div className="sheet">
             <span className="place-type">{label(open)}</span>
             <h2>{placeName(open, lang)}</h2>
-            {field(open, 'description', lang) && <p className="lead">{field(open, 'description', lang)}</p>}
-            {([['safety', t.f.safety], ['rules', t.f.rules], ['road', t.f.road], ['opening_hours', t.f.hours], ['services', t.f.services]] as const)
-              .filter(([k]) => field(open, k, lang)).map(([k, title]) => (
-                <section key={k} className={`fact ${k}`}><h4>{title}</h4><p>{field(open, k, lang)}</p></section>
-              ))}
-            {lang !== 'ru' && !field(open, 'description', lang) && <p className="hint">{t.onlyRu}</p>}
+            {(() => { const d = fieldOrRu(open, 'description', lang); return d.text ? <p className="lead">{d.text}{d.fallback && <span className="hint block">{t.onlyRu}</span>}</p> : null; })()}
+            {open.district && <p className="muted">{open.district}</p>}
+            {([['safety', t.f.safety], ['rules', t.f.rules], ['road', t.f.road], ['opening_hours', t.f.hours], ['services', t.f.services]] as const).map(([k, title]) => {
+              const v = fieldOrRu(open, k, lang);
+              return v.text ? <section key={k} className={`fact ${k}`}><h4>{title}</h4><p>{v.text}</p></section> : null;
+            })}
+            {open.type === 'sacred' && !fieldOrRu(open, 'rules', lang).text && (
+              <section className="fact rules"><h4>{t.f.rules}</h4><p>{GENERAL_RULES[lang]} <a href={GENERAL_RULES_SOURCE} target="_blank" rel="noreferrer">{t.source}</a></p></section>
+            )}
             <details className="src">
               <summary>{t.source}: {open.sources.length}, {t.collected} {open.date}</summary>
               <ul>{open.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title || new URL(s.url).hostname}</a>{s.date ? `, ${s.date}` : ''}</li>)}</ul>

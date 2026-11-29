@@ -239,3 +239,4 @@ h1{font-size:20px;letter-spacing:-.01em}
 .fact.safety{border-left-color:#b3261e} .fact.rules{border-left-color:#7a4fb0}
 .src{margin:4px 0 14px;font-size:14px} .src summary{cursor:pointer;color:#3d4f5a} .src ul{padding-left:18px} .src a{color:#0f6a8f;word-break:break-word}
 .chips{flex-wrap:wrap}
+.hint.block{display:block;margin:6px 0 0}
