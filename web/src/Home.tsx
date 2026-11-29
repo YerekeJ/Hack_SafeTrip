@@ -40,7 +40,7 @@ export default function Home({ lang, create, banner }: { lang: Lang; create: (pl
               <span className="place-type">{label(p)}</span>
               <strong>{placeName(p, lang)}</strong>
               {p.distance_km ? <span>≈ {p.distance_km} {dict[lang].km} {t.fromAktau}</span> : null}
-              {field(p, 'safety', lang) && <em>{t.hasWarn}</em>}
+              {p.coverage_level && p.coverage_level !== 'unknown' && <span className={`cov ${p.coverage_level}`}>{t.cov[p.coverage_level]}</span>}
             </span>
           </button>
         ))}</div>
@@ -55,7 +55,7 @@ export default function Home({ lang, create, banner }: { lang: Lang; create: (pl
             <h2>{placeName(open, lang)}</h2>
             {(() => { const d = fieldOrRu(open, 'description', lang); return d.text ? <p className="lead">{d.text}{d.fallback && <span className="hint block">{t.onlyRu}</span>}</p> : null; })()}
             {open.district && <p className="muted">{open.district}</p>}
-            {([['safety', t.f.safety], ['rules', t.f.rules], ['road', t.f.road], ['opening_hours', t.f.hours], ['services', t.f.services]] as const).map(([k, title]) => {
+            {([['coverage', t.f.coverage], ['safety', t.f.safety], ['rules', t.f.rules], ['road', t.f.road], ['opening_hours', t.f.hours], ['services', t.f.services]] as const).map(([k, title]) => {
               const v = fieldOrRu(open, k, lang);
               return v.text ? <section key={k} className={`fact ${k}`}><h4>{title}</h4><p>{v.text}</p></section> : null;
             })}

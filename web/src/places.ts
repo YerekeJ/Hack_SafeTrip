@@ -8,6 +8,7 @@ export interface KbPlace {
   type: 'sacred' | 'nature' | 'settlement' | 'fuel' | 'water' | 'medical' | 'emergency' | 'museum';
   node?: string;
   district?: string | null;
+  coverage_level?: 'none' | 'partial' | 'good' | 'unknown';
   distance_km?: number | null;
   date: string;
   sources: { url: string; title?: string; date?: string; fields?: string[] }[];

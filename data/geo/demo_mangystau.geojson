@@ -2,7 +2,7 @@
 "type": "FeatureCollection",
 "name": "demo_mangystau",
 "updated": "2026-11-29",
-"note": "Учебный граф для демо. Координаты мест из базы (ЮНЕСКО, Википедия, путеводители); дорожные расстояния и признаки рёбер приблизительные, по путеводителям. Заменяется графом из OSM.",
+"note": "Учебный граф для демо. Координаты мест из базы (ЮНЕСКО, Википедия, путеводители); дорожные расстояния и признаки рёбер приблизительные, по путеводителям. Заменяется графом из OSM. Признак no_coverage: по данным туроператора Tour-Mangystau и СМИ (см. поле coverage в базе мест); за ~60 км до Бозжыры связь пропадает.",
 "features": [
 {
 "type": "Feature",
@@ -478,7 +478,8 @@
 "to": "shopan",
 "length_km": 20,
 "surface": "dirt",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -502,7 +503,8 @@
 "to": "senek",
 "length_km": 20,
 "surface": "dirt",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -553,52 +555,6 @@
 "surface": "grader",
 "no_coverage": true,
 "open_terrain": true
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
-52.8553,
-43.3378
-],
-[
-54.0,
-43.36
-]
-]
-},
-"properties": {
-"id": "zhanaozen__boz_turn",
-"from": "zhanaozen",
-"to": "boz_turn",
-"length_km": 115,
-"surface": "asphalt"
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
-54.0,
-43.36
-],
-[
-52.8553,
-43.3378
-]
-]
-},
-"properties": {
-"id": "boz_turn__zhanaozen",
-"from": "boz_turn",
-"to": "zhanaozen",
-"length_km": 115,
-"surface": "asphalt"
 }
 },
 {
@@ -819,7 +775,8 @@
 "length_km": 40,
 "surface": "dirt",
 "sor": true,
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -844,7 +801,8 @@
 "length_km": 40,
 "surface": "dirt",
 "sor": true,
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -869,7 +827,8 @@
 "length_km": 18,
 "surface": "dirt",
 "requires_4wd": true,
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -894,7 +853,8 @@
 "length_km": 18,
 "surface": "dirt",
 "requires_4wd": true,
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -918,7 +878,8 @@
 "to": "airakty",
 "length_km": 15,
 "surface": "dirt",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -942,7 +903,8 @@
 "to": "shetpe",
 "length_km": 15,
 "surface": "dirt",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -1106,7 +1068,8 @@
 "to": "torysh",
 "length_km": 8,
 "surface": "dirt",
-"requires_4wd": true
+"requires_4wd": true,
+"no_coverage": true
 }
 },
 {
@@ -1130,7 +1093,8 @@
 "to": "north_turn",
 "length_km": 8,
 "surface": "dirt",
-"requires_4wd": true
+"requires_4wd": true,
+"no_coverage": true
 }
 },
 {
@@ -1200,7 +1164,8 @@
 "to": "sultan_epe",
 "length_km": 16,
 "surface": "grader",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -1224,7 +1189,8 @@
 "to": "shakpak",
 "length_km": 16,
 "surface": "grader",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -1474,7 +1440,8 @@
 "from": "sultan_epe",
 "to": "kenty",
 "length_km": 2.0,
-"surface": "dirt"
+"surface": "dirt",
+"no_coverage": true
 }
 },
 {
@@ -1497,7 +1464,8 @@
 "from": "kenty",
 "to": "sultan_epe",
 "length_km": 2.0,
-"surface": "dirt"
+"surface": "dirt",
+"no_coverage": true
 }
 },
 {
@@ -1613,7 +1581,8 @@
 "to": "samal",
 "length_km": 18,
 "surface": "dirt",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -1637,7 +1606,8 @@
 "to": "shetpe",
 "length_km": 18,
 "surface": "dirt",
-"open_terrain": true
+"open_terrain": true,
+"no_coverage": true
 }
 },
 {
@@ -1732,6 +1702,119 @@
 "to": "aktau",
 "length_km": 132,
 "surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+53.4028,
+43.3484
+]
+},
+"properties": {
+"node_id": "boz_nocov",
+"name": {
+"ru": "Конец зоны связи",
+"kk": "Байланыс аймағының соңы",
+"en": "End of coverage"
+},
+"type": "junction"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.8553,
+43.3378
+],
+[
+53.4028,
+43.3484
+]
+]
+},
+"properties": {
+"id": "zhanaozen__boz_nocov",
+"from": "zhanaozen",
+"to": "boz_nocov",
+"length_km": 55,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.4028,
+43.3484
+],
+[
+52.8553,
+43.3378
+]
+]
+},
+"properties": {
+"id": "boz_nocov__zhanaozen",
+"from": "boz_nocov",
+"to": "zhanaozen",
+"length_km": 55,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.4028,
+43.3484
+],
+[
+54.0,
+43.36
+]
+]
+},
+"properties": {
+"id": "boz_nocov__boz_turn",
+"from": "boz_nocov",
+"to": "boz_turn",
+"length_km": 60,
+"surface": "asphalt",
+"no_coverage": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.0,
+43.36
+],
+[
+53.4028,
+43.3484
+]
+]
+},
+"properties": {
+"id": "boz_turn__boz_nocov",
+"from": "boz_turn",
+"to": "boz_nocov",
+"length_km": 60,
+"surface": "asphalt",
+"no_coverage": true
 }
 }
 ]

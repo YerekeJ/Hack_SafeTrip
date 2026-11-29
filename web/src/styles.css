@@ -252,3 +252,6 @@ h1{font-size:20px;letter-spacing:-.01em}
 .pb-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .pb-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:0 14px;border:0;border-radius:23px;background:#fff;color:#0f3d5c;font-weight:800;text-decoration:none;font-size:15px}
 .pb-btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88} .pb-btn.sos{background:#fff;color:#9f2019}
+.cov{align-self:flex-start;margin-top:6px;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:800}
+.cov.none{background:#fbe4e2;color:#9f2019} .cov.partial{background:#fff1d6;color:#8a5a00} .cov.good{background:#e3f2ea;color:#1e6b45}
+.fact.coverage{border-left-color:#4f7f94}
