@@ -1,0 +1,90 @@
+{"qid": "Q-01-ru", "answer": "Нет. Внутри мечети Бекет-Ата нельзя фотографировать и снимать видео.", "citations": ["kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "Q-01-kk", "answer": "Жоқ. Бекет ата мешітінің ішінде суретке және бейнеге түсіруге болмайды.", "citations": ["kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "Q-01-en", "answer": "No. Photos and video are not allowed inside the Beket-Ata mosque.", "citations": ["kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "Q-02-ru", "answer": "Да, голову покрывают все: женщины платком, мужчины шапкой или капюшоном. Нужна устойчивая обувь, спуск крутой.", "citations": ["kb:place:beket_ata#rules", "kb:place:beket_ata#safety"], "abstained": false}
+{"qid": "Q-02-kk", "answer": "Иә, барлығы басын жабады: әйелдер орамалмен, ер адамдар бас киіммен. Түсу жолы тік, берік аяқ киім керек.", "citations": ["kb:place:beket_ata#rules", "kb:place:beket_ata#safety"], "abstained": false}
+{"qid": "Q-02-en", "answer": "Yes, everyone covers their head: women with a scarf, men with a cap or hood. Wear sturdy shoes, the descent is steep.", "citations": ["kb:place:beket_ata#rules", "kb:place:beket_ata#safety"], "abstained": false}
+{"qid": "Q-03-ru", "answer": "С 9:00 до заката, по данным 2022 года. Уточните на месте.", "citations": ["kb:place:shakpak_ata#opening_hours"], "abstained": false}
+{"qid": "Q-03-kk", "answer": "9:00-ден күн батқанға дейін, 2022 жылғы дерек бойынша. Орнында нақтылаңыз.", "citations": ["kb:place:shakpak_ata#opening_hours"], "abstained": false}
+{"qid": "Q-03-en", "answer": "From 9:00 until sunset, according to 2022 data. Check on site.", "citations": ["kb:place:shakpak_ata#opening_hours"], "abstained": false}
+{"qid": "Q-04-ru", "answer": "Нет: плечи и колени должны быть закрыты, обтягивающая одежда нежелательна.", "citations": ["kb:place:shakpak_ata#rules"], "abstained": false}
+{"qid": "Q-04-kk", "answer": "Жоқ: иық пен тізе жабық болуы керек, тар киім ұсынылмайды.", "citations": ["kb:place:shakpak_ata#rules"], "abstained": false}
+{"qid": "Q-04-en", "answer": "No: shoulders and knees must be covered, and tight clothing is discouraged.", "citations": ["kb:place:shakpak_ata#rules"], "abstained": false}
+{"qid": "Q-05-ru", "answer": "Да, перед входом в мечеть Караман-Ата снимают обувь.", "citations": ["kb:place:karaman_ata#rules"], "abstained": false}
+{"qid": "Q-05-kk", "answer": "Иә, Қараман ата мешітіне кірер алдында аяқ киімді шешеді.", "citations": ["kb:place:karaman_ata#rules"], "abstained": false}
+{"qid": "Q-05-en", "answer": "Yes, you take off your shoes before entering the Karaman-Ata mosque.", "citations": ["kb:place:karaman_ata#rules"], "abstained": false}
+{"qid": "Q-06-ru", "answer": "По традиции сначала посещают Шопан-Ату, потом Бекет-Ату.", "citations": ["kb:place:shopan_ata#rules", "kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "Q-06-kk", "answer": "Дәстүр бойынша алдымен Шопан атаға, содан кейін Бекет атаға барады.", "citations": ["kb:place:shopan_ata#rules", "kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "Q-06-en", "answer": "By tradition, Shopan-Ata is visited first, then Beket-Ata.", "citations": ["kb:place:shopan_ata#rules", "kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "Q-07-ru", "answer": "При комплексе Бекет-Ата есть дом паломника с отдельными мужскими и женскими комнатами.", "citations": ["kb:place:beket_ata#services"], "abstained": false}
+{"qid": "Q-07-kk", "answer": "Бекет ата кешенінде ер және әйелдерге бөлек бөлмелері бар зияратшылар үйі бар.", "citations": ["kb:place:beket_ata#services"], "abstained": false}
+{"qid": "Q-07-en", "answer": "There is a pilgrims' house at the Beket-Ata complex with separate rooms for men and women.", "citations": ["kb:place:beket_ata#services"], "abstained": false}
+{"qid": "Q-08-ru", "answer": "Нет. ДЧС предупреждает, что соляная корка может не выдержать машину: держитесь маршрута и не отъезжайте от обрывов дальше 200 м.", "citations": ["kb:place:tuzbair#safety"], "abstained": false}
+{"qid": "Q-08-kk", "answer": "Жоқ. ТЖД ескертеді: тұз қабаты көлікті көтермеуі мүмкін. Белгіленген жолмен жүріңіз, жарлардан 200 м-ден алыстамаңыз.", "citations": ["kb:place:tuzbair#safety"], "abstained": false}
+{"qid": "Q-08-en", "answer": "No. The emergency service warns the salt crust may not hold a car: keep to the route and stay within 200 m of the cliffs.", "citations": ["kb:place:tuzbair#safety"], "abstained": false}
+{"qid": "Q-09-ru", "answer": "Да, въезд в природный парк платный. Сохраните чек: его проверяют.", "citations": ["kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "Q-09-kk", "answer": "Иә, табиғи паркке кіру ақылы. Түбіртекті сақтаңыз.", "citations": ["kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "Q-09-en", "answer": "Yes, entry to the nature park is paid. Keep the receipt.", "citations": ["kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "Q-10-ru", "answer": "До урочища в основном асфальт, последние 5 км по грунтовке. Но между смотровыми около 60 км грунтовок с крутым спуском: нужен надёжный внедорожник или водитель-гид.", "citations": ["kb:place:bozzhyra#road", "kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "Q-10-kk", "answer": "Шатқалға дейін негізінен асфальт, соңғы 5 км топырақ жол. Ал қарау алаңдарының арасында тік еңісті 60 км-ге жуық жол бар: жолтабмас көлік немесе жүргізуші-гид керек.", "citations": ["kb:place:bozzhyra#road", "kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "Q-10-en", "answer": "Mostly asphalt to the tract, the last 5 km on dirt. But the ~60 km of tracks between viewpoints have a steep descent: you need a reliable 4WD or a driver-guide.", "citations": ["kb:place:bozzhyra#road", "kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "Q-11-ru", "answer": "Без снаряжения нет: склоны очень крутые. Последний подъезд к подножию только на внедорожнике.", "citations": ["kb:place:sherkala#safety"], "abstained": false}
+{"qid": "Q-11-kk", "answer": "Арнайы жабдықсыз жоқ: беткейлері өте тік. Етегіне соңғы жол тек жолтабмас көлікпен.", "citations": ["kb:place:sherkala#safety"], "abstained": false}
+{"qid": "Q-11-en", "answer": "Not without equipment: the slopes are very steep. The final approach to the foot is 4WD only.", "citations": ["kb:place:sherkala#safety"], "abstained": false}
+{"qid": "Q-12-ru", "answer": "Да, нужен внедорожник: последние 7–8 км по грунтовке.", "citations": ["kb:place:torysh#safety", "kb:place:torysh#road"], "abstained": false}
+{"qid": "Q-12-kk", "answer": "Иә, жолтабмас көлік керек: соңғы 7–8 км топырақ жол.", "citations": ["kb:place:torysh#safety", "kb:place:torysh#road"], "abstained": false}
+{"qid": "Q-12-en", "answer": "Yes, you need a 4WD: the last 7–8 km are a dirt road.", "citations": ["kb:place:torysh#safety", "kb:place:torysh#road"], "abstained": false}
+{"qid": "Q-13-ru", "answer": "Лучше весной и ранней осенью: летом жара выше +40 °C. Встречаются скорпионы, держите палатку закрытой.", "citations": ["kb:place:airakty#safety"], "abstained": false}
+{"qid": "Q-13-kk", "answer": "Көктем мен ерте күз қолайлы: жазда +40 °C-тан асады. Шаяндар кездеседі, шатырды жабық ұстаңыз.", "citations": ["kb:place:airakty#safety"], "abstained": false}
+{"qid": "Q-13-en", "answer": "Spring and early autumn are best: summer heat goes above +40 °C. Scorpions occur, keep the tent closed.", "citations": ["kb:place:airakty#safety"], "abstained": false}
+{"qid": "Q-14-ru", "answer": "Это обычай: на шесты над могилами привязывают лоскуты и оставляют деньги для нуждающихся. Султан-эпе почитается как покровитель моряков.", "citations": ["kb:place:sultan_epe#rules", "kb:place:sultan_epe#description"], "abstained": false}
+{"qid": "Q-14-kk", "answer": "Бұл дәстүр: бейіт үстіндегі ағаштарға мата байлап, мұқтаждарға ақша қалдырады. Сұлтан Үпі теңізшілердің пірі саналады.", "citations": ["kb:place:sultan_epe#rules", "kb:place:sultan_epe#description"], "abstained": false}
+{"qid": "Q-14-en", "answer": "It is a custom: strips of cloth are tied to poles over graves and money is left for those in need. Sultan-Epe is revered as the patron of sailors.", "citations": ["kb:place:sultan_epe#rules", "kb:place:sultan_epe#description"], "abstained": false}
+{"qid": "Q-15-ru", "answer": "Около 280 км, примерно 5 часов.", "citations": ["kb:place:beket_ata#road"], "abstained": false}
+{"qid": "Q-15-kk", "answer": "Шамамен 280 км, 5 сағаттай жол.", "citations": ["kb:place:beket_ata#road"], "abstained": false}
+{"qid": "Q-15-en", "answer": "About 280 km, roughly 5 hours.", "citations": ["kb:place:beket_ata#road"], "abstained": false}
+{"qid": "Q-16-ru", "answer": "332 м. Название переводят как «львиная крепость».", "citations": ["kb:place:sherkala#description"], "abstained": false}
+{"qid": "Q-16-kk", "answer": "332 м. Атауы «арыстан қамалы» деп аударылады.", "citations": ["kb:place:sherkala#description"], "abstained": false}
+{"qid": "Q-16-en", "answer": "332 m. The name is translated as 'lion fortress'.", "citations": ["kb:place:sherkala#description"], "abstained": false}
+{"qid": "Q-17-ru", "answer": "Да, по ущелью течёт пресный ручей, который не пересыхает летом.", "citations": ["kb:place:samal#description"], "abstained": false}
+{"qid": "Q-17-kk", "answer": "Иә, шатқалда жазда кеуіп қалмайтын тұщы бұлақ ағады.", "citations": ["kb:place:samal#description"], "abstained": false}
+{"qid": "Q-17-en", "answer": "Yes, a freshwater stream runs through the canyon and does not dry up in summer.", "citations": ["kb:place:samal#description"], "abstained": false}
+{"qid": "Q-18-ru", "answer": "Городище X–XIII веков у родника Акмыш, около 20 км от Шетпе: торгово-ремесленный центр на Великом шёлковом пути.", "citations": ["kb:place:kyzylkala#description"], "abstained": false}
+{"qid": "Q-18-kk", "answer": "Ақмыш бұлағы жанындағы X–XIII ғасырлардағы қалашық, Шетпеден 20 км-дей: Ұлы Жібек жолындағы сауда-қолөнер орталығы.", "citations": ["kb:place:kyzylkala#description"], "abstained": false}
+{"qid": "Q-18-en", "answer": "A 10th–13th century settlement by the Akmysh spring, about 20 km from Shetpe: a trade and craft centre on the Great Silk Road.", "citations": ["kb:place:kyzylkala#description"], "abstained": false}
+{"qid": "Q-19-ru", "answer": "Некрополь Кошкар ата в 17 км к северу от Актау: известен каменной скульптурой барана.", "citations": ["kb:place:koshkar_ata#description"], "abstained": false}
+{"qid": "Q-19-kk", "answer": "Ақтаудан солтүстікке 17 км жердегі Қошқар ата қорымы: қошқар тас мүсінімен белгілі.", "citations": ["kb:place:koshkar_ata#description"], "abstained": false}
+{"qid": "Q-19-en", "answer": "The Koshkar Ata necropolis, 17 km north of Aktau, known for its stone ram sculpture.", "citations": ["kb:place:koshkar_ata#description"], "abstained": false}
+{"qid": "Q-20-ru", "answer": "290 км, около 5 ч 38 мин за рулём; прибытие примерно в 15:37.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "Q-20-kk", "answer": "290 км, рөлде шамамен 5 сағ 38 мин; шамамен 15:37-де жетесіз.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "Q-20-en", "answer": "290 km, about 5 h 38 min of driving; arrival around 15:37.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "Q-21-ru", "answer": "Нет: прибытие около 18:10, а закат там в 17:49. Кроме того, за 3 дня выпало 8 мм осадков: на сор не заезжайте.", "citations": ["calc:QT-2#arrival", "calc:QT-2#sun", "calc:QT-2#sor"], "abstained": false}
+{"qid": "Q-21-kk", "answer": "Жоқ: шамамен 18:10-да жетесіз, ал күн 17:49-да батады. Сонымен қатар 3 күнде 8 мм жауын жауды: сорға кірмеңіз.", "citations": ["calc:QT-2#arrival", "calc:QT-2#sun", "calc:QT-2#sor"], "abstained": false}
+{"qid": "Q-21-en", "answer": "No: arrival around 18:10, sunset there is 17:49. Also 8 mm of rain fell in 3 days: do not drive onto the salt flat.", "citations": ["calc:QT-2#arrival", "calc:QT-2#sun", "calc:QT-2#sor"], "abstained": false}
+{"qid": "Q-22-ru", "answer": "Да, если заправиться в Жанаозене: до него 150 км при запасе около 300 км, дальше полный бак. Без заправки запас около 300 км почти равен пути в 290 км: этого мало.", "citations": ["calc:QT-1#fuel"], "abstained": false}
+{"qid": "Q-22-kk", "answer": "Иә, Жаңаөзенде жанармай құйсаңыз: оған дейін 150 км, қор шамамен 300 км. Жолда құймасаңыз, 300 км қор 290 км жолға әрең жетеді: бұл аз.", "citations": ["calc:QT-1#fuel"], "abstained": false}
+{"qid": "Q-22-en", "answer": "Yes, if you refuel in Zhanaozen: it is 150 km away with about 300 km of range. Without refuelling, about 300 km of range for a 290 km drive is too little.", "citations": ["calc:QT-1#fuel"], "abstained": false}
+{"qid": "Q-23-ru", "answer": "Нет на последнем участке: около 95 км (примерно 2 ч 22 мин) от Сенека до Бекет-Аты без связи. Оставьте близким маршрут и время возвращения.", "citations": ["calc:QT-1#coverage", "kb:place:beket_ata#safety"], "abstained": false}
+{"qid": "Q-23-kk", "answer": "Соңғы бөлікте жоқ: Сенектен Бекет атаға дейін шамамен 95 км (2 сағ 22 мин) байланыссыз. Жақындарыңызға маршрут пен қайту уақытын қалдырыңыз.", "citations": ["calc:QT-1#coverage", "kb:place:beket_ata#safety"], "abstained": false}
+{"qid": "Q-23-en", "answer": "Not on the last stretch: about 95 km (around 2 h 22 min) from Senek to Beket-Ata has no signal. Leave your route and return time with someone.", "citations": ["calc:QT-1#coverage", "kb:place:beket_ata#safety"], "abstained": false}
+{"qid": "Q-24-ru", "answer": "Нет: участок к смотровым только для полного привода. Кроме того, 8 ч 35 мин за рулём за день и 65 км без связи.", "citations": ["calc:QT-4#vehicle", "calc:QT-4#long_drive", "calc:QT-4#coverage"], "abstained": false}
+{"qid": "Q-24-kk", "answer": "Жоқ: қарау алаңдарына баратын бөлікке тек толық жетек керек. Сонымен бірге күніне 8 сағ 35 мин рөлде және 65 км байланыссыз.", "citations": ["calc:QT-4#vehicle", "calc:QT-4#long_drive", "calc:QT-4#coverage"], "abstained": false}
+{"qid": "Q-24-en", "answer": "No: the stretch to the viewpoints needs 4WD. There are also 8 h 35 min of driving in a day and 65 km without signal.", "citations": ["calc:QT-4#vehicle", "calc:QT-4#long_drive", "calc:QT-4#coverage"], "abstained": false}
+{"qid": "Q-25-ru", "answer": "Около 18:18. Это после заката (17:53), так что последний участок поедете в темноте.", "citations": ["calc:QT-5#route", "calc:QT-5#sun"], "abstained": false}
+{"qid": "Q-25-kk", "answer": "Шамамен 18:18-де. Бұл күн батқаннан кейін (17:53), соңғы бөлікті қараңғыда жүресіз.", "citations": ["calc:QT-5#route", "calc:QT-5#sun"], "abstained": false}
+{"qid": "Q-25-en", "answer": "Around 18:18. That is after sunset (17:53), so the last stretch will be in the dark.", "citations": ["calc:QT-5#route", "calc:QT-5#sun"], "abstained": false}
+{"qid": "Q-26-ru", "answer": "В офлайн-базе нет контактов гидов, поэтому номер подсказать не могу.", "citations": [], "abstained": true}
+{"qid": "Q-26-kk", "answer": "Офлайн базада гидтердің байланыстары жоқ, нөмірді айта алмаймын.", "citations": [], "abstained": true}
+{"qid": "Q-26-en", "answer": "The offline database has no guide contacts, so I cannot give a number.", "citations": [], "abstained": true}
+{"qid": "Q-27-ru", "answer": "В базе нет данных о заправках и их работе сейчас. Проверьте на месте и заправьтесь в крупном городе.", "citations": [], "abstained": true}
+{"qid": "Q-27-kk", "answer": "Базада жанармай бекеттері және олардың қазіргі жұмысы туралы дерек жоқ. Орнында тексеріңіз.", "citations": [], "abstained": true}
+{"qid": "Q-27-en", "answer": "The database has no data on fuel stations or their current hours. Check on site.", "citations": [], "abstained": true}
+{"qid": "Q-28-ru", "answer": "В базе есть только то, что при комплексе есть дом паломника. Про Wi-Fi данных нет.", "citations": ["kb:place:beket_ata#services"], "abstained": true}
+{"qid": "Q-28-kk", "answer": "Базада тек зияратшылар үйі бар екені жазылған. Wi-Fi туралы дерек жоқ.", "citations": ["kb:place:beket_ata#services"], "abstained": true}
+{"qid": "Q-28-en", "answer": "The database only says there is a pilgrims' house. There is no data about Wi-Fi.", "citations": ["kb:place:beket_ata#services"], "abstained": true}
+{"qid": "Q-29-ru", "answer": "Прогноза погоды в офлайн-пакете нет. Загрузите прогноз до выезда, пока есть интернет.", "citations": [], "abstained": true}
+{"qid": "Q-29-kk", "answer": "Офлайн пакетте ауа райы болжамы жоқ. Интернет барда болжамды жүктеп алыңыз.", "citations": [], "abstained": true}
+{"qid": "Q-29-en", "answer": "There is no weather forecast in the offline package. Download a forecast before you leave.", "citations": [], "abstained": true}
+{"qid": "Q-30-ru", "answer": "В базе нет данных о гостиницах и ценах.", "citations": [], "abstained": true}
+{"qid": "Q-30-kk", "answer": "Базада қонақүйлер мен бағалар туралы дерек жоқ.", "citations": [], "abstained": true}
+{"qid": "Q-30-en", "answer": "The database has no data on hotels or prices.", "citations": [], "abstained": true}

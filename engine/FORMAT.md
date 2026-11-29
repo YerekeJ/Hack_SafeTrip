@@ -22,3 +22,11 @@ properties: id, from, to, length_km, surface (asphalt|grader|dirt|offroad; по�
 - Участок без связи продолжается через границы участков и дней.
 - Нет обязательного поля или пути: insufficient_data и список missing.
 - Закат без night_windows: алгоритм NOAA по координатам узла, UTC+5.
+
+## Вопросы помощника (data/qa_*.jsonl)
+- qa_train.jsonl и qa_val.jsonl: {qid, lang, question, context{now, trip_id?}, type}. qa_val (каждый третий базовый вопрос, 30 шт.) не используется для настройки.
+- qa_gold.jsonl: {qid, answer, citations[], abstained}.
+- Ссылки: kb:place:<id>#<поле> (поля description, rules, safety, road, opening_hours, services) и calc:<trip_id>#<часть>,
+  части: route (км, время, прибытие), arrival, sun (закат в точке), fuel, coverage, vehicle, long_drive, sor.
+- Поездки для вопросов с расчётом: data/trips/qa_trips.jsonl (QT-1…QT-5). Цифры в эталонах посчитаны движком assess.
+- Проверка: python3 scripts/validate_qa.py
