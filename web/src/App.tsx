@@ -4,6 +4,9 @@ import MapScreen from './MapScreen';
 import Profile from './Profile';
 import CreateTrip from './CreateTrip';
 import Home from './Home';
+import PlanBanner from './PlanBanner';
+import { loadPlan, type ActivePlan } from './plan';
+import { fetchPlaces, type KbPlace } from './places';
 import SOS from './SOS';
 import Trips from './Trips';
 import { dict } from './i18n';
@@ -31,6 +34,9 @@ export default function App() {
   const [preset, setPreset] = useState<string | undefined>();
   const [nodes, setNodes] = useState<GraphNode[]>([]);
   const [profile, setProfile] = useState(loadProfile);
+  const [plan, setPlan] = useState<ActivePlan | null>(loadPlan);
+  const [places, setPlaces] = useState<KbPlace[]>([]);
+  useEffect(() => { fetchPlaces().then(setPlaces).catch(() => {}); }, []);
   const [texts, setTexts] = useState<Record<string, L10n>>({});
   useEffect(() => {
     fetchNodes().then(setNodes).catch(() => {});
@@ -61,10 +67,12 @@ export default function App() {
         </div>
       </header>
 
-      {page === 'home' && <Home lang={lang} go={setPage} latest={trips[0]} openTrip={openTrip} create={create} />}
+      {page === 'home' && <Home lang={lang} create={create}
+        banner={plan ? <PlanBanner lang={lang} plan={plan} setPlan={setPlan} onSos={() => setPage('sos')} /> : null} />}
       {page === 'risk' && (current
         ? <RiskScreen result={current.result} lang={lang} title={current.title[lang]} nodes={nodes} texts={texts} startAt={current.input.days[0].start_at}
-            onEdit={() => create(current.input.days[0].nodes[1])} onSos={() => setPage('sos')} />
+            onEdit={() => create(current.input.days[0].nodes[1])} onSos={() => setPage('sos')}
+            trip={current} places={places} profile={profile} setProfile={setProfile} onPlan={setPlan} />
         : <RiskScreen result={t001} lang={lang} title={`${dict[lang].demo} T-001`} texts={texts} startAt="2026-11-28T14:00:00+05:00" onEdit={() => create()} />)}
       {page === 'create' && <CreateTrip lang={lang} preset={preset} profile={profile} onDone={(tr) => { setTrips(saveTrip(tr)); openTrip(tr); }} />}
       {page === 'trips' && <Trips lang={lang} trips={trips} open={openTrip} create={() => create()} remove={(id) => setTrips(deleteTrip(id))} />}

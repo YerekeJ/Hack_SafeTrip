@@ -1,21 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { packing } from './packing';
+import type { KbPlace } from './places';
+import PlanShare from './PlanShare';
+import type { ActivePlan } from './plan';
 import { byDanger, dur, explain, km, verdict } from './explain';
 import { dict } from './i18n';
-import type { AssessResult, GraphNode, L10n, Lang } from './types';
+import type { AssessResult, GraphNode, L10n, Lang, Profile, SavedTrip } from './types';
 
 const S = {
   ru: {
-    todo: 'Что сделать перед выездом', why: 'Почему', route: 'Как поедете', depart: 'Выезд', more: 'Ещё', total: 'Всего',
+    todo: 'Что сделать перед выездом', pack: 'Что взять с собой', why: 'Почему', route: 'Как поедете', depart: 'Выезд', more: 'Ещё', total: 'Всего',
     edit: 'Изменить поездку', sos: 'Подготовить SOS', fix: 'Заполните, чтобы проверить поездку', note: 'Обстановка на маршруте может измениться: дороги, погода и работа заправок проверяются на месте.',
     of: 'из', done: 'выполнено',
   },
   kk: {
-    todo: 'Жолға шықпас бұрын не істеу керек', why: 'Себебі', route: 'Қалай барасыз', depart: 'Шығу', more: 'Тағы', total: 'Барлығы',
+    todo: 'Жолға шықпас бұрын не істеу керек', pack: 'Не алу керек', why: 'Себебі', route: 'Қалай барасыз', depart: 'Шығу', more: 'Тағы', total: 'Барлығы',
     edit: 'Сапарды өзгерту', sos: 'SOS дайындау', fix: 'Сапарды тексеру үшін толтырыңыз', note: 'Жолдағы жағдай өзгеруі мүмкін: жол, ауа райы және жанармай бекеттері орнында тексеріледі.',
     of: '/', done: 'орындалды',
   },
   en: {
-    todo: 'Before you leave', why: 'Why', route: 'Your route', depart: 'Departure', more: 'More', total: 'Total',
+    todo: 'Before you leave', pack: 'What to take', why: 'Why', route: 'Your route', depart: 'Departure', more: 'More', total: 'Total',
     edit: 'Edit trip', sos: 'Prepare SOS', fix: 'Fill in to check the trip', note: 'Conditions may change: check roads, weather and fuel stations on site.',
     of: 'of', done: 'done',
   },
@@ -38,10 +42,15 @@ const FIELD: Record<string, L10n> = {
 };
 const ICON = { red: '!', yellow: '!', green: '✓', insufficient_data: '?' };
 
-export default function RiskScreen({ result, lang, title, nodes = [], texts = {}, startAt, onEdit, onSos }: {
+export default function RiskScreen({ result, lang, title, nodes = [], texts = {}, startAt, onEdit, onSos, trip, places = [], profile, setProfile, onPlan }: {
   result: AssessResult; lang: Lang; title?: string; nodes?: GraphNode[]; texts?: Record<string, L10n>;
   startAt?: string; onEdit?: () => void; onSos?: () => void;
+  trip?: SavedTrip; places?: KbPlace[]; profile?: Profile; setProfile?: (p: Profile) => void; onPlan?: (p: ActivePlan) => void;
 }) {
+  const packKey = trip ? `safetrip.pack.${trip.id}` : '';
+  const [packed, setPacked] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem(packKey) || '[]'); } catch { return []; } });
+  useEffect(() => { if (packKey) try { localStorage.setItem(packKey, JSON.stringify(packed)); } catch { /* ignore */ } }, [packed, packKey]);
+  const pack = trip ? packing(trip, places, lang) : [];
   const t = S[lang], d = dict[lang];
   const [checked, setChecked] = useState<string[]>([]);
   const name = (id: string) => nodes.find((n) => n.id === id)?.name?.[lang] ?? id;
@@ -132,6 +141,20 @@ export default function RiskScreen({ result, lang, title, nodes = [], texts = {}
             ))}</ol>
           </section>
         )}
+
+        {pack.length > 0 && (
+          <section className="block">
+            <div className="block-head"><h3>{t.pack}</h3><span className="muted">{packed.filter((x) => pack.some((i) => i.id === x)).length} {t.of} {pack.length}</span></div>
+            <ul className="checklist">{pack.map((i) => (
+              <li key={i.id}><label>
+                <input type="checkbox" checked={packed.includes(i.id)} onChange={(e) => setPacked(e.target.checked ? [...packed, i.id] : packed.filter((x) => x !== i.id))} />
+                <span>{i.text}{i.why && <small className="why">{i.why}</small>}</span>
+              </label></li>
+            ))}</ul>
+          </section>
+        )}
+
+        {trip && profile && setProfile && onPlan && <PlanShare lang={lang} trip={trip} profile={profile} setProfile={setProfile} nodes={nodes} onActivated={onPlan} />}
 
         <div className="actions">
           {onEdit && <button className="secondary" onClick={onEdit}>{t.edit}</button>}

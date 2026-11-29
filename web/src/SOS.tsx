@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { buildSos, MAX_SOS } from './sos';
 import type { GraphNode, Lang, Profile, SavedTrip } from './types';
+import { loadPlan } from './plan';
 
 const S = {
   ru: {
@@ -11,7 +12,7 @@ const S = {
     status: 'Подготовлено к отправке', copy: 'Копировать', copied: 'Скопировано. Вставьте в SMS, когда появится сеть.', sms: 'Открыть SMS',
     copyFail: 'Не удалось скопировать. Выделите текст и скопируйте вручную.', len: 'символов', cut: 'Описание сокращено до лимита.',
     need: { coords: 'Укажите координаты', people: 'Укажите число людей', car: 'Опишите машину', water: 'Укажите остаток воды' },
-    plan: 'Маршрут и контрольное время', ret: 'Контрольное время возвращения', retHint: 'Хранится только на этом устройстве. Скажите его близким до выезда.',
+    plan: 'Маршрут и контрольное время', ret: 'Контрольное время возвращения', retHint: 'План для близкого ещё не отправлен. Откройте поездку и нажмите «Сообщить близкому».',
     noTrip: 'Поездка не выбрана', share: 'Отправить план близкому', planText: 'Moi marshrut', back: 'Vernus do',
     noDelivery: 'Приложение не отправляет сообщения само и не доставляет их в 112.',
   },
@@ -23,7 +24,7 @@ const S = {
     status: 'Жіберуге дайын', copy: 'Көшіру', copied: 'Көшірілді. Желі пайда болғанда SMS-ке қойыңыз.', sms: 'SMS ашу',
     copyFail: 'Көшіру мүмкін болмады. Мәтінді белгілеп, қолмен көшіріңіз.', len: 'таңба', cut: 'Сипаттама шекке дейін қысқартылды.',
     need: { coords: 'Координаттарды көрсетіңіз', people: 'Адам санын көрсетіңіз', car: 'Көлікті сипаттаңыз', water: 'Қалған суды көрсетіңіз' },
-    plan: 'Маршрут және бақылау уақыты', ret: 'Қайтудың бақылау уақыты', retHint: 'Тек осы құрылғыда сақталады. Жолға шықпас бұрын жақындарыңызға айтыңыз.',
+    plan: 'Маршрут және бақылау уақыты', ret: 'Қайтудың бақылау уақыты', retHint: 'Жақын адамға жоспар әлі жіберілмеген. Сапарды ашып, «Жақын адамға хабарлау» батырмасын басыңыз.',
     noTrip: 'Сапар таңдалмаған', share: 'Жоспарды жақынға жіберу', planText: 'Menin marshrutym', back: 'Qaitamyn',
     noDelivery: 'Қолданба хабарламаны өзі жібермейді және 112-ге жеткізбейді.',
   },
@@ -35,7 +36,7 @@ const S = {
     status: 'Ready to send', copy: 'Copy', copied: 'Copied. Paste it into an SMS when you have signal.', sms: 'Open SMS',
     copyFail: 'Could not copy. Select the text and copy it manually.', len: 'characters', cut: 'The description was shortened to fit.',
     need: { coords: 'Enter coordinates', people: 'Enter the number of people', car: 'Describe the vehicle', water: 'Enter the water left' },
-    plan: 'Route and return time', ret: 'Planned return time', retHint: 'Stored only on this device. Tell someone before you leave.',
+    plan: 'Route and return time', ret: 'Planned return time', retHint: 'No plan sent yet. Open the trip and use “Tell someone”.',
     noTrip: 'No trip selected', share: 'Send the plan to someone', planText: 'My route', back: 'Back by',
     noDelivery: 'The app does not send messages itself and does not deliver them to 112.',
   },
@@ -139,9 +140,9 @@ export default function SOS({ lang, trip, nodes, profile }: { lang: Lang; trip?:
           <p><b>{trip.title[lang]}</b><br />
             <span className="muted">{trip.input.days[0].start_at.slice(8, 10)}.{trip.input.days[0].start_at.slice(5, 7)}, {trip.input.days[0].start_at.slice(11, 16)}</span></p>
         ) : <p className="muted">{t.noTrip}</p>}
-        <label className="field">{t.ret}<input type="datetime-local" value={d.returnAt} onChange={set('returnAt')} /></label>
-        <p className="hint">{t.retHint}</p>
-        {trip && <a className="secondary wide" href={`sms:${profile.contactPhone.replace(/[^\d+]/g, '')}?body=${encodeURIComponent(planText)}`}>{t.share}{profile.contactName ? `: ${profile.contactName}` : ''}</a>}
+        {(() => { const pl = loadPlan(); return pl
+          ? <p className="ok-msg">{t.ret}: {pl.deadline.slice(8, 10)}.{pl.deadline.slice(5, 7)} {pl.deadline.slice(11, 16)}{pl.name ? ` · ${pl.name}` : ''}</p>
+          : <p className="hint">{t.retHint}</p>; })()}
       </fieldset>
     </div>
   );

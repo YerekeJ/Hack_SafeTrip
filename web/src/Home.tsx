@@ -1,26 +1,24 @@
 import { useEffect, useState } from 'react';
 import Art, { artFor } from './Art';
-import { byDanger } from './explain';
 import { dict } from './i18n';
-import { t001 } from './mocks';
 import { fetchPlaces, field, fieldOrRu, GENERAL_RULES, GENERAL_RULES_SOURCE, matches, placeName, type KbPlace } from './places';
-import type { Lang, SavedTrip } from './types';
+import type { Lang } from './types';
+import type { ReactNode } from 'react';
 import { ui, type Page } from './ui';
 
-export default function Home({ lang, go, latest, openTrip, create }:
-  { lang: Lang; go: (p: Page) => void; latest?: SavedTrip; openTrip: (t: SavedTrip | null) => void; create: (place?: string) => void }) {
+export default function Home({ lang, create, banner }: { lang: Lang; create: (place?: string) => void; banner?: ReactNode }) {
   const t = ui[lang];
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<'all' | 'nature' | 'sacred' | 'museum' | 'settlement'>('all');
   const [open, setOpen] = useState<KbPlace | null>(null);
   const [places, setPlaces] = useState<KbPlace[] | null>(null);
   useEffect(() => { fetchPlaces().then(setPlaces).catch(() => setPlaces([])); }, []);
-  const seg = t001.segments[0];
-  const shown = (places ?? []).filter((p) => (kind === 'all' || p.type === kind) && matches(p, query));
+  const shown = (places ?? []).filter((p) => p.type !== 'settlement' && (kind === 'all' || p.type === kind) && matches(p, query));
   const label = (p: KbPlace) => ({ sacred: t.kinds.sacred, nature: t.kinds.nature, museum: t.kinds.museum, settlement: t.kinds.settlement } as Record<string, string>)[p.type] ?? '';
 
   return (
     <>
+      {banner}
       <section className="hero">
         <Art id="hero" />
         <div className="hero-text">
@@ -31,7 +29,7 @@ export default function Home({ lang, go, latest, openTrip, create }:
       <input className="search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} aria-label={t.search} />
 
       <div className="row-head"><h3>{t.places}</h3></div>
-      <div className="chips">{(['all', 'sacred', 'nature', 'museum', 'settlement'] as const).map((k) => (
+      <div className="chips">{(['all', 'sacred', 'nature', 'museum'] as const).map((k) => (
         <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{t.kinds[k]}</button>
       ))}</div>
       {places === null ? <p className="muted">…</p> : shown.length === 0 ? <p className="empty">{t.notFound}</p> : (
@@ -47,27 +45,6 @@ export default function Home({ lang, go, latest, openTrip, create }:
           </button>
         ))}</div>
       )}
-
-      <div className="row-head"><h3>{t.myTrip}</h3><button className="text" onClick={() => go('trips')}>{t.all}</button></div>
-      {latest ? (
-        <button className={`trip ${latest.result.risk}`} onClick={() => openTrip(latest)}>
-          <span className="trip-risk">{dict[lang].level[latest.result.risk]}</span>
-          <strong>{latest.title[lang]}</strong>
-          {(() => { const f = [...latest.result.factors].sort(byDanger)[0]; return f ? <span className="trip-reason">{dict[lang].factors[f.code]}</span> : null; })()}
-          <span className="muted">{latest.input.days[0].start_at.slice(8, 10)}.{latest.input.days[0].start_at.slice(5, 7)}, {latest.input.days[0].start_at.slice(11, 16)}</span>
-        </button>
-      ) : (
-        <button className="trip red" onClick={() => openTrip(null)}>
-          <span className="trip-risk">{dict[lang].level[t001.risk]}</span>
-          <strong>{t.sample} {t001.trip_id}</strong>
-          <span>{seg.id}, {seg.distance_km} {dict[lang].km}, {seg.drive_min} {dict[lang].min}</span>
-        </button>
-      )}
-
-      <div className="row-head"><h3>{t.before}</h3></div>
-      <div className="checks">{t.tips.map((x) => (
-        <label key={x}><input type="checkbox" /> <span>{x}</span></label>
-      ))}</div>
 
       {open && (
         <dialog ref={(d) => { if (d && !d.open) d.showModal(); }} onClose={() => setOpen(null)} aria-label={placeName(open, lang)}>
