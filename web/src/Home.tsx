@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import Art from './Art';
+import { useEffect, useState } from 'react';
+import Art, { artFor } from './Art';
 import { byDanger } from './explain';
 import { dict } from './i18n';
 import { t001 } from './mocks';
-import { places, type Place } from './places';
+import { fetchPlaces, field, matches, placeName, type KbPlace } from './places';
 import type { Lang, SavedTrip } from './types';
 import { ui, type Page } from './ui';
 
@@ -11,11 +11,13 @@ export default function Home({ lang, go, latest, openTrip, create }:
   { lang: Lang; go: (p: Page) => void; latest?: SavedTrip; openTrip: (t: SavedTrip | null) => void; create: (place?: string) => void }) {
   const t = ui[lang];
   const [query, setQuery] = useState('');
-  const [kind, setKind] = useState<'all' | Place['kind']>('all');
-  const [open, setOpen] = useState<Place | null>(null);
+  const [kind, setKind] = useState<'all' | 'nature' | 'sacred' | 'settlement'>('all');
+  const [open, setOpen] = useState<KbPlace | null>(null);
+  const [places, setPlaces] = useState<KbPlace[] | null>(null);
+  useEffect(() => { fetchPlaces().then(setPlaces).catch(() => setPlaces([])); }, []);
   const seg = t001.segments[0];
-  const norm = (s: string) => s.toLowerCase().replace(/[-\s]/g, '').replace(/ұ/g, 'у').replace(/й/g, 'и');
-  const shown = places.filter((p) => (kind === 'all' || p.kind === kind) && Object.values(p.name).some((n) => norm(n).includes(norm(query))));
+  const shown = (places ?? []).filter((p) => (kind === 'all' || p.type === kind) && matches(p, query));
+  const label = (p: KbPlace) => ({ sacred: t.kinds.sacred, nature: t.kinds.nature, settlement: t.kinds.settlement } as Record<string, string>)[p.type] ?? '';
 
   return (
     <>
@@ -29,17 +31,18 @@ export default function Home({ lang, go, latest, openTrip, create }:
       <input className="search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} aria-label={t.search} />
 
       <div className="row-head"><h3>{t.places}</h3></div>
-      <div className="chips">{(['all', 'nature', 'sacred'] as const).map((k) => (
+      <div className="chips">{(['all', 'nature', 'sacred', 'settlement'] as const).map((k) => (
         <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{t.kinds[k]}</button>
       ))}</div>
-      {shown.length === 0 ? <p className="empty">{t.notFound}</p> : (
+      {places === null ? <p className="muted">…</p> : shown.length === 0 ? <p className="empty">{t.notFound}</p> : (
         <div className="places">{shown.map((p) => (
           <button key={p.id} className="place" onClick={() => setOpen(p)}>
-            <Art id={p.id} />
+            <Art id={artFor(p.id, p.type)} />
             <span className="place-body">
-              <strong>{p.name[lang]}</strong>
-              <span>≈ {p.km} {dict[lang].km} {t.fromAktau}</span>
-              <em>{p.warn[lang]}</em>
+              <span className="place-type">{label(p)}</span>
+              <strong>{placeName(p, lang)}</strong>
+              {p.distance_km ? <span>≈ {p.distance_km} {dict[lang].km} {t.fromAktau}</span> : null}
+              {field(p, 'safety', lang) && <em>{t.hasWarn}</em>}
             </span>
           </button>
         ))}</div>
@@ -67,14 +70,23 @@ export default function Home({ lang, go, latest, openTrip, create }:
       ))}</div>
 
       {open && (
-        <dialog ref={(d) => { if (d && !d.open) d.showModal(); }} onClose={() => setOpen(null)} aria-label={open.name[lang]}>
-          <Art id={open.id} />
+        <dialog ref={(d) => { if (d && !d.open) d.showModal(); }} onClose={() => setOpen(null)} aria-label={placeName(open, lang)}>
+          <Art id={artFor(open.id, open.type)} />
           <button className="close" onClick={() => setOpen(null)} aria-label={t.close}>✕</button>
           <div className="sheet">
-            <h2>{open.name[lang]}</h2>
-            <ul>{open.facts[lang].map((f) => <li key={f}>{f}</li>)}</ul>
-            <p className="muted">{t.source}: <a href={open.source} target="_blank" rel="noreferrer">{open.sourceName}</a>, {open.date}</p>
-            <button className="primary" onClick={() => { const id = open.id === 'beket' ? 'beket' : open.id; setOpen(null); create(id); }}>{t.newTrip}</button>
+            <span className="place-type">{label(open)}</span>
+            <h2>{placeName(open, lang)}</h2>
+            {field(open, 'description', lang) && <p className="lead">{field(open, 'description', lang)}</p>}
+            {([['safety', t.f.safety], ['rules', t.f.rules], ['road', t.f.road], ['opening_hours', t.f.hours], ['services', t.f.services]] as const)
+              .filter(([k]) => field(open, k, lang)).map(([k, title]) => (
+                <section key={k} className={`fact ${k}`}><h4>{title}</h4><p>{field(open, k, lang)}</p></section>
+              ))}
+            {lang !== 'ru' && !field(open, 'description', lang) && <p className="hint">{t.onlyRu}</p>}
+            <details className="src">
+              <summary>{t.source}: {open.sources.length}, {t.collected} {open.date}</summary>
+              <ul>{open.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title || new URL(s.url).hostname}</a>{s.date ? `, ${s.date}` : ''}</li>)}</ul>
+            </details>
+            {open.node && <button className="primary" onClick={() => { const n = open.node!; setOpen(null); create(n); }}>{t.newTrip}</button>}
           </div>
         </dialog>
       )}

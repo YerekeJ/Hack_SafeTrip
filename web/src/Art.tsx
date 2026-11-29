@@ -1,6 +1,13 @@
-import type { Place } from './places';
 /** Собственные схематичные иллюстрации (не фотографии). */
-export default function Art({ id }: { id: Place['id'] | 'hero' }) {
+type ArtId = 'hero' | 'bozzhyra' | 'tuzbair' | 'beket';
+/** Иллюстрация по месту или его типу: святыня, солончак, природа, посёлок. */
+export function artFor(id: string, type?: string): ArtId {
+  if (id === 'tuzbair' || id === 'karagie') return 'tuzbair';
+  if (type === 'sacred') return 'beket';
+  if (type === 'nature') return 'bozzhyra';
+  return 'hero';
+}
+export default function Art({ id }: { id: ArtId }) {
   const sky = { hero: '#f2b96b', bozzhyra: '#9fd0e3', tuzbair: '#c4dbe8', beket: '#f0c98f' }[id];
   return (
     <svg className="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">

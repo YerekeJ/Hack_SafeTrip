@@ -51,6 +51,13 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return None
+        if self.path == "/api/places":
+            kb = os.path.join(ROOT, "data", "kb", "places.jsonl")
+            items = []
+            if os.path.exists(kb):
+                with open(kb, encoding="utf-8") as fh:
+                    items = [json.loads(l) for l in fh if l.strip()]
+            return self._json(200, items)
         if self.path == "/api/mitigations":
             return self._json(200, {k: {l: v[f"text_{l}"] for l in ("ru", "kk", "en")} for k, v in load_mitigations().items()})
         if not self.path.startswith("/api/") and not os.path.exists(os.path.join(STATIC, self.path.split("?")[0].lstrip("/"))):
