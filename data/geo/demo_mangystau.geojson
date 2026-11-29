@@ -1,7 +1,8 @@
 {
 "type": "FeatureCollection",
 "name": "demo_mangystau",
-"note": "Учебный граф для демо. Расстояния приблизительные по путеводителям, координаты приблизительные. Заменяется графом из OSM.",
+"updated": "2026-11-29",
+"note": "Учебный граф для демо. Координаты мест из базы (ЮНЕСКО, Википедия, путеводители); дорожные расстояния и признаки рёбер приблизительные, по путеводителям. Заменяется графом из OSM.",
 "features": [
 {
 "type": "Feature",
@@ -19,8 +20,7 @@
 "kk": "Ақтау",
 "en": "Aktau"
 },
-"type": "settlement",
-"approx": true
+"type": "settlement"
 }
 },
 {
@@ -28,8 +28,8 @@
 "geometry": {
 "type": "Point",
 "coordinates": [
-52.86,
-43.34
+52.8553,
+43.3378
 ]
 },
 "properties": {
@@ -39,8 +39,7 @@
 "kk": "Жаңаөзен",
 "en": "Zhanaozen"
 },
-"type": "settlement",
-"approx": true
+"type": "settlement"
 }
 },
 {
@@ -48,8 +47,65 @@
 "geometry": {
 "type": "Point",
 "coordinates": [
-53.6,
-43.45
+52.1688,
+44.1388
+]
+},
+"properties": {
+"node_id": "shetpe",
+"name": {
+"ru": "Шетпе",
+"kk": "Шетпе",
+"en": "Shetpe"
+},
+"type": "settlement"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+53.55,
+43.42
+]
+},
+"properties": {
+"node_id": "senek",
+"name": {
+"ru": "Сенек",
+"kk": "Сенек",
+"en": "Senek"
+},
+"type": "settlement"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.95,
+44.0
+]
+},
+"properties": {
+"node_id": "beki",
+"name": {
+"ru": "Беки",
+"kk": "Бекі",
+"en": "Beki"
+},
+"type": "junction"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+53.15,
+44.36
 ]
 },
 "properties": {
@@ -59,8 +115,7 @@
 "kk": "Тұзбайыр бұрылысы",
 "en": "Tuzbair turnoff"
 },
-"type": "junction",
-"approx": true
+"type": "junction"
 }
 },
 {
@@ -68,28 +123,8 @@
 "geometry": {
 "type": "Point",
 "coordinates": [
-53.75,
-43.25
-]
-},
-"properties": {
-"node_id": "tuzbair",
-"name": {
-"ru": "Тузбаир",
-"kk": "Тұзбайыр",
-"en": "Tuzbair"
-},
-"type": "nature",
-"approx": true
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "Point",
-"coordinates": [
-54.2,
-43.42
+54.0,
+43.36
 ]
 },
 "properties": {
@@ -99,8 +134,26 @@
 "kk": "Бозжыра бұрылысы",
 "en": "Bozzhyra turnoff"
 },
-"type": "junction",
-"approx": true
+"type": "junction"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.45,
+44.4
+]
+},
+"properties": {
+"node_id": "north_turn",
+"name": {
+"ru": "Развилка на Тупкараган",
+"kk": "Түпқараған айрығы",
+"en": "Tupkaragan fork"
+},
+"type": "junction"
 }
 },
 {
@@ -109,26 +162,6 @@
 "type": "Point",
 "coordinates": [
 54.25,
-43.4
-]
-},
-"properties": {
-"node_id": "bozzhyra",
-"name": {
-"ru": "Бозжыра",
-"kk": "Бозжыра",
-"en": "Bozzhyra"
-},
-"type": "nature",
-"approx": true
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "Point",
-"coordinates": [
-54.4,
 43.35
 ]
 },
@@ -139,8 +172,7 @@
 "kk": "Бозжыра қарау алаңдары",
 "en": "Bozzhyra viewpoints"
 },
-"type": "camp",
-"approx": true
+"type": "camp"
 }
 },
 {
@@ -148,8 +180,8 @@
 "geometry": {
 "type": "Point",
 "coordinates": [
-54.1,
-43.1
+54.070158,
+43.597133
 ]
 },
 "properties": {
@@ -159,8 +191,178 @@
 "kk": "Бекет ата",
 "en": "Beket-Ata"
 },
-"type": "sacred",
-"approx": true
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+53.387858,
+43.548203
+]
+},
+"properties": {
+"node_id": "shopan",
+"name": {
+"ru": "Шопан-Ата",
+"kk": "Шопан ата",
+"en": "Shopan-Ata"
+},
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.133361,
+44.441389
+]
+},
+"properties": {
+"node_id": "shakpak",
+"name": {
+"ru": "Шакпак-Ата",
+"kk": "Шақпақ ата",
+"en": "Shakpak-Ata"
+},
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.874944,
+43.899778
+]
+},
+"properties": {
+"node_id": "karaman",
+"name": {
+"ru": "Караман-Ата",
+"kk": "Қараман ата",
+"en": "Karaman-Ata"
+},
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.00975,
+44.471722
+]
+},
+"properties": {
+"node_id": "sultan_epe",
+"name": {
+"ru": "Султан-эпе",
+"kk": "Сұлтан Үпі",
+"en": "Sultan-Epe"
+},
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+54.0982,
+43.4013
+]
+},
+"properties": {
+"node_id": "bozzhyra",
+"name": {
+"ru": "Бозжыра",
+"kk": "Бозжыра",
+"en": "Bozzhyra"
+},
+"type": "nature"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+53.1969,
+44.0248
+]
+},
+"properties": {
+"node_id": "tuzbair",
+"name": {
+"ru": "Тузбаир",
+"kk": "Тұзбайыр",
+"en": "Tuzbair"
+},
+"type": "nature"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+52.00611,
+44.25639
+]
+},
+"properties": {
+"node_id": "sherkala",
+"name": {
+"ru": "Шеркала",
+"kk": "Шерқала",
+"en": "Sherkala"
+},
+"type": "nature"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.5611,
+44.3614
+]
+},
+"properties": {
+"node_id": "torysh",
+"name": {
+"ru": "Торыш (долина шаров)",
+"kk": "Торыш",
+"en": "Torysh (Valley of Balls)"
+},
+"type": "nature"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+52.1102,
+44.2436
+]
+},
+"properties": {
+"node_id": "airakty",
+"name": {
+"ru": "Айракты (долина замков)",
+"kk": "Айрақты",
+"en": "Airakty (Valley of Castles)"
+},
+"type": "nature"
 }
 },
 {
@@ -173,8 +375,8 @@
 43.65
 ],
 [
-52.86,
-43.34
+52.8553,
+43.3378
 ]
 ]
 },
@@ -192,8 +394,8 @@
 "type": "LineString",
 "coordinates": [
 [
-52.86,
-43.34
+52.8553,
+43.3378
 ],
 [
 51.17,
@@ -215,108 +417,156 @@
 "type": "LineString",
 "coordinates": [
 [
-52.86,
-43.34
+52.8553,
+43.3378
 ],
 [
-53.6,
-43.45
-]
-]
-},
-"properties": {
-"id": "zhanaozen__tuz_turn",
-"from": "zhanaozen",
-"to": "tuz_turn",
-"length_km": 80,
-"surface": "asphalt"
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
-53.6,
-43.45
-],
-[
-52.86,
-43.34
-]
-]
-},
-"properties": {
-"id": "tuz_turn__zhanaozen",
-"from": "tuz_turn",
-"to": "zhanaozen",
-"length_km": 80,
-"surface": "asphalt"
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
-53.6,
-43.45
-],
-[
-53.75,
-43.25
-]
-]
-},
-"properties": {
-"id": "tuz_turn__tuzbair",
-"from": "tuz_turn",
-"to": "tuzbair",
-"length_km": 40,
-"surface": "dirt",
-"sor": true,
-"open_terrain": true
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
-53.75,
-43.25
-],
-[
-53.6,
-43.45
-]
-]
-},
-"properties": {
-"id": "tuzbair__tuz_turn",
-"from": "tuzbair",
-"to": "tuz_turn",
-"length_km": 40,
-"surface": "dirt",
-"sor": true,
-"open_terrain": true
-}
-},
-{
-"type": "Feature",
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
-52.86,
-43.34
-],
-[
-54.2,
+53.55,
 43.42
+]
+]
+},
+"properties": {
+"id": "zhanaozen__senek",
+"from": "zhanaozen",
+"to": "senek",
+"length_km": 45,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.55,
+43.42
+],
+[
+52.8553,
+43.3378
+]
+]
+},
+"properties": {
+"id": "senek__zhanaozen",
+"from": "senek",
+"to": "zhanaozen",
+"length_km": 45,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.55,
+43.42
+],
+[
+53.387858,
+43.548203
+]
+]
+},
+"properties": {
+"id": "senek__shopan",
+"from": "senek",
+"to": "shopan",
+"length_km": 20,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.387858,
+43.548203
+],
+[
+53.55,
+43.42
+]
+]
+},
+"properties": {
+"id": "shopan__senek",
+"from": "shopan",
+"to": "senek",
+"length_km": 20,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.55,
+43.42
+],
+[
+54.070158,
+43.597133
+]
+]
+},
+"properties": {
+"id": "senek__beket",
+"from": "senek",
+"to": "beket",
+"length_km": 95,
+"surface": "grader",
+"no_coverage": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.070158,
+43.597133
+],
+[
+53.55,
+43.42
+]
+]
+},
+"properties": {
+"id": "beket__senek",
+"from": "beket",
+"to": "senek",
+"length_km": 95,
+"surface": "grader",
+"no_coverage": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.8553,
+43.3378
+],
+[
+54.0,
+43.36
 ]
 ]
 },
@@ -334,12 +584,12 @@
 "type": "LineString",
 "coordinates": [
 [
-54.2,
-43.42
+54.0,
+43.36
 ],
 [
-52.86,
-43.34
+52.8553,
+43.3378
 ]
 ]
 },
@@ -357,12 +607,12 @@
 "type": "LineString",
 "coordinates": [
 [
-54.2,
-43.42
+54.0,
+43.36
 ],
 [
-54.25,
-43.4
+54.0982,
+43.4013
 ]
 ]
 },
@@ -372,6 +622,7 @@
 "to": "bozzhyra",
 "length_km": 5,
 "surface": "dirt",
+"no_coverage": true,
 "open_terrain": true
 }
 },
@@ -381,12 +632,12 @@
 "type": "LineString",
 "coordinates": [
 [
-54.25,
-43.4
+54.0982,
+43.4013
 ],
 [
-54.2,
-43.42
+54.0,
+43.36
 ]
 ]
 },
@@ -396,6 +647,7 @@
 "to": "boz_turn",
 "length_km": 5,
 "surface": "dirt",
+"no_coverage": true,
 "open_terrain": true
 }
 },
@@ -405,11 +657,11 @@
 "type": "LineString",
 "coordinates": [
 [
-54.25,
-43.4
+54.0982,
+43.4013
 ],
 [
-54.4,
+54.25,
 43.35
 ]
 ]
@@ -432,12 +684,12 @@
 "type": "LineString",
 "coordinates": [
 [
-54.4,
+54.25,
 43.35
 ],
 [
-54.25,
-43.4
+54.0982,
+43.4013
 ]
 ]
 },
@@ -459,22 +711,114 @@
 "type": "LineString",
 "coordinates": [
 [
-52.86,
-43.34
+51.17,
+43.65
 ],
 [
-54.1,
-43.1
+52.1688,
+44.1388
 ]
 ]
 },
 "properties": {
-"id": "zhanaozen__beket",
-"from": "zhanaozen",
-"to": "beket",
-"length_km": 135,
-"surface": "grader",
-"no_coverage": true,
+"id": "aktau__shetpe",
+"from": "aktau",
+"to": "shetpe",
+"length_km": 162,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.1688,
+44.1388
+],
+[
+51.17,
+43.65
+]
+]
+},
+"properties": {
+"id": "shetpe__aktau",
+"from": "shetpe",
+"to": "aktau",
+"length_km": 162,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.1688,
+44.1388
+],
+[
+53.15,
+44.36
+]
+]
+},
+"properties": {
+"id": "shetpe__tuz_turn",
+"from": "shetpe",
+"to": "tuz_turn",
+"length_km": 68,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.15,
+44.36
+],
+[
+52.1688,
+44.1388
+]
+]
+},
+"properties": {
+"id": "tuz_turn__shetpe",
+"from": "tuz_turn",
+"to": "shetpe",
+"length_km": 68,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+53.15,
+44.36
+],
+[
+53.1969,
+44.0248
+]
+]
+},
+"properties": {
+"id": "tuz_turn__tuzbair",
+"from": "tuz_turn",
+"to": "tuzbair",
+"length_km": 40,
+"surface": "dirt",
+"sor": true,
 "open_terrain": true
 }
 },
@@ -484,25 +828,404 @@
 "type": "LineString",
 "coordinates": [
 [
-54.1,
-43.1
+53.1969,
+44.0248
 ],
 [
-52.86,
-43.34
+53.15,
+44.36
 ]
 ]
 },
 "properties": {
-"id": "beket__zhanaozen",
-"from": "beket",
-"to": "zhanaozen",
-"length_km": 135,
+"id": "tuzbair__tuz_turn",
+"from": "tuzbair",
+"to": "tuz_turn",
+"length_km": 40,
+"surface": "dirt",
+"sor": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.1688,
+44.1388
+],
+[
+52.00611,
+44.25639
+]
+]
+},
+"properties": {
+"id": "shetpe__sherkala",
+"from": "shetpe",
+"to": "sherkala",
+"length_km": 18,
+"surface": "dirt",
+"requires_4wd": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.00611,
+44.25639
+],
+[
+52.1688,
+44.1388
+]
+]
+},
+"properties": {
+"id": "sherkala__shetpe",
+"from": "sherkala",
+"to": "shetpe",
+"length_km": 18,
+"surface": "dirt",
+"requires_4wd": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.1688,
+44.1388
+],
+[
+52.1102,
+44.2436
+]
+]
+},
+"properties": {
+"id": "shetpe__airakty",
+"from": "shetpe",
+"to": "airakty",
+"length_km": 15,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.1102,
+44.2436
+],
+[
+52.1688,
+44.1388
+]
+]
+},
+"properties": {
+"id": "airakty__shetpe",
+"from": "airakty",
+"to": "shetpe",
+"length_km": 15,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.17,
+43.65
+],
+[
+51.95,
+44.0
+]
+]
+},
+"properties": {
+"id": "aktau__beki",
+"from": "aktau",
+"to": "beki",
+"length_km": 129,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.95,
+44.0
+],
+[
+51.17,
+43.65
+]
+]
+},
+"properties": {
+"id": "beki__aktau",
+"from": "beki",
+"to": "aktau",
+"length_km": 129,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.95,
+44.0
+],
+[
+51.874944,
+43.899778
+]
+]
+},
+"properties": {
+"id": "beki__karaman",
+"from": "beki",
+"to": "karaman",
+"length_km": 16,
+"surface": "dirt",
+"requires_4wd": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.874944,
+43.899778
+],
+[
+51.95,
+44.0
+]
+]
+},
+"properties": {
+"id": "karaman__beki",
+"from": "karaman",
+"to": "beki",
+"length_km": 16,
+"surface": "dirt",
+"requires_4wd": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.17,
+43.65
+],
+[
+51.45,
+44.4
+]
+]
+},
+"properties": {
+"id": "aktau__north_turn",
+"from": "aktau",
+"to": "north_turn",
+"length_km": 105,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.45,
+44.4
+],
+[
+51.17,
+43.65
+]
+]
+},
+"properties": {
+"id": "north_turn__aktau",
+"from": "north_turn",
+"to": "aktau",
+"length_km": 105,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.45,
+44.4
+],
+[
+51.5611,
+44.3614
+]
+]
+},
+"properties": {
+"id": "north_turn__torysh",
+"from": "north_turn",
+"to": "torysh",
+"length_km": 8,
+"surface": "dirt",
+"requires_4wd": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.5611,
+44.3614
+],
+[
+51.45,
+44.4
+]
+]
+},
+"properties": {
+"id": "torysh__north_turn",
+"from": "torysh",
+"to": "north_turn",
+"length_km": 8,
+"surface": "dirt",
+"requires_4wd": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.45,
+44.4
+],
+[
+51.133361,
+44.441389
+]
+]
+},
+"properties": {
+"id": "north_turn__shakpak",
+"from": "north_turn",
+"to": "shakpak",
+"length_km": 28,
+"surface": "grader"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.133361,
+44.441389
+],
+[
+51.45,
+44.4
+]
+]
+},
+"properties": {
+"id": "shakpak__north_turn",
+"from": "shakpak",
+"to": "north_turn",
+"length_km": 28,
+"surface": "grader"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.133361,
+44.441389
+],
+[
+51.00975,
+44.471722
+]
+]
+},
+"properties": {
+"id": "shakpak__sultan_epe",
+"from": "shakpak",
+"to": "sultan_epe",
+"length_km": 16,
 "surface": "grader",
-"no_coverage": true,
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.00975,
+44.471722
+],
+[
+51.133361,
+44.441389
+]
+]
+},
+"properties": {
+"id": "sultan_epe__shakpak",
+"from": "sultan_epe",
+"to": "shakpak",
+"length_km": 16,
+"surface": "grader",
 "open_terrain": true
 }
 }
-],
-"updated": "2026-11-29"
+]
 }

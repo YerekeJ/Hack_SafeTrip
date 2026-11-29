@@ -85,7 +85,17 @@ export default function MapScreen({ lang, trip, create }: { lang: Lang; trip?: S
   if (!g || !box) return <p className="muted">…</p>;
   const byId = Object.fromEntries(g.nodes.map((n) => [n.id, n]));
   const scale = box.w / 360; // единица толщины линий и шрифта относительно экрана
-  const nm = (n: Node) => n.name?.[lang] ?? n.id;
+  const nm = (n: Node) => (n.name?.[lang] ?? n.id).replace(/\s*\(.*\)$/, '');
+  // Подписи без наложений: сначала посёлки, затем святыни и природа; не помещается — подпись скрыта до приближения
+  const PRI: Record<string, number> = { settlement: 0, sacred: 1, nature: 2, camp: 3, junction: 4 };
+  const fs = 12 * scale, placed: [number, number, number, number][] = [];
+  const shownLabel = new Set<string>();
+  for (const n of [...g.nodes].sort((a, b) => (PRI[a.type] ?? 5) - (PRI[b.type] ?? 5))) {
+    if ((n.type === 'junction' || n.type === 'camp') && box.w >= g.full.w / 2.5) continue;
+    const r: [number, number, number, number] = [n.x + 9 * scale, n.y - fs * 0.8, n.x + 9 * scale + nm(n).length * fs * 0.58, n.y + fs * 0.35];
+    if (placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) continue;
+    placed.push(r); shownLabel.add(n.id);
+  }
 
   const zoom = (f: number, cx = box.x + box.w / 2, cy = box.y + box.h / 2) => {
     const w = Math.min(Math.max(box.w * f, g.full.w / 12), g.full.w * 2);
@@ -152,7 +162,7 @@ export default function MapScreen({ lang, trip, create }: { lang: Lang; trip?: S
               <circle cx={n.x} cy={n.y} r={(n.type === 'junction' ? 3 : 7) * scale} fill={n.type === 'junction' ? '#fff' : TYPE_COLOR[n.type] ?? '#555'}
                 stroke={sel?.id === n.id ? '#e3a21a' : '#fff'} strokeWidth={(sel?.id === n.id ? 3 : 2) * scale} />
               <circle cx={n.x} cy={n.y} r={16 * scale} fill="transparent" />
-              {((n.type !== 'junction' && n.type !== 'camp') || box.w < g.full.w / 2.5) && (
+              {shownLabel.has(n.id) && (
                 <text x={n.x + 10 * scale} y={n.y + 4 * scale} fontSize={12 * scale} className="map-label">{nm(n)}</text>
               )}
             </g>
