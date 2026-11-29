@@ -141,3 +141,95 @@ dialog::backdrop{background:#061c2b99} dialog>.art{height:170px}
 .danger{width:100%;min-height:48px;margin:6px 0 0;border:2px solid #b3261e;border-radius:24px;background:#fff;color:#b3261e;font-weight:800}
 .danger.solid{background:#b3261e;color:#fff;margin:0}
 .confirm p{font-weight:700}
+
+/* ===== Редизайн: читаемость и удобство ===== */
+body{font-size:16px;line-height:1.5}
+main{padding:12px 16px 150px}
+header{margin-bottom:16px}
+h1{font-size:20px;letter-spacing:-.01em}
+.hint{font-size:14px;line-height:1.45;color:#556873;margin:6px 2px 12px}
+.hint.warn{color:#8a4b00;font-weight:600}
+.muted{color:#5c6f7a}
+.primary{min-height:52px;font-size:16px}
+.secondary{min-height:52px;font-size:15px}
+
+/* Вердикт */
+.risk{display:flex;flex-direction:column;gap:14px}
+.verdict{border-radius:22px;padding:18px 20px 20px;color:#fff;background:#5c6f7a}
+.verdict.red{background:#9f2019} .verdict.yellow{background:#f2bd3a;color:#2b1d00} .verdict.green{background:#1e6b45}
+.verdict-title{margin:0 0 8px;font-size:15px;font-weight:600;opacity:.85}
+.verdict-row{display:flex;align-items:center;gap:12px}
+.verdict-icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff33;font-size:22px;font-weight:900}
+.verdict h2{font-size:28px;line-height:1.1;margin:0}
+.verdict p{margin:10px 0 0;font-size:17px;line-height:1.4}
+.verdict .verdict-main{margin-top:12px;padding-top:12px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);font-weight:700;font-size:15px}
+
+.block{background:#fff;border-radius:20px;padding:18px 18px 8px}
+.block h3{font-size:18px;margin:0 0 12px}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px} .block-head .muted{font-size:14px;white-space:nowrap}
+.plain{padding-left:20px;margin:0 0 14px} .plain li{margin-bottom:6px;font-weight:600}
+
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li+li{border-top:1px solid #e6edf0}
+.checklist label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;font-size:17px;line-height:1.4;cursor:pointer}
+.checklist input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:#1e6b45}
+.checklist input:checked+span{color:#7b8c95;text-decoration:line-through}
+
+.reasons{list-style:none;margin:0;padding:0}
+.reasons li{padding:12px 0 12px 16px;border-left:4px solid #b3261e;margin-bottom:10px}
+.reasons li.info{border-left-color:#7a4fb0}
+.reasons strong{display:block;font-size:16px}
+.reasons p{margin:4px 0;font-size:16px;line-height:1.45}
+.reasons .muted{font-size:14px}
+.verdict.yellow~.block .reasons li:not(.info){border-left-color:#e3a21a}
+
+.timeline{list-style:none;margin:0 0 8px;padding:0}
+.timeline li{display:grid;grid-template-columns:48px 20px 1fr;align-items:start;min-height:56px;position:relative}
+.tl-time{font-weight:800;font-size:15px;padding-top:1px}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:#0f3d5c;margin-top:6px;position:relative;z-index:1}
+.timeline li:not(:last-child)::after{content:'';position:absolute;left:53px;top:16px;bottom:-4px;width:2px;background:#c5d3da}
+.tl-body{display:flex;flex-direction:column} .tl-body b{font-size:16px} .tl-body .muted{font-size:14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions:has(> :only-child){grid-template-columns:1fr}
+
+/* Мастер создания поездки */
+.wizard{display:flex;flex-direction:column;gap:4px}
+.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.progress button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;padding:8px 0 0;border:0;border-top:4px solid #d5e0e5;border-radius:0;background:none;font-size:12px;line-height:1.25;color:#7b8c95;text-align:left;min-height:0}
+.progress button span{display:none}
+.progress button.on{border-top-color:#0f3d5c;color:#0f3d5c;font-weight:800}
+.progress button.done{border-top-color:#1e6b45;color:#1e6b45}
+.q{font-size:22px;line-height:1.2;margin:4px 0 12px}
+.place-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.pick{margin:0;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid #d5e0e5;background:#fff;font-weight:700;text-align:left;line-height:1.25}
+.pick[aria-checked=true]{border-color:#0f3d5c;background:#0f3d5c;color:#fff}
+.pick.sacred{border-left:6px solid #7a4fb0} .pick.nature{border-left:6px solid #1e6b45} .pick.settlement{border-left:6px solid #0f3d5c} .pick.camp{border-left:6px solid #b0874f}
+.big-value{font-size:28px;font-weight:800;color:#102a3a}
+.card-soft{background:#fff;border-radius:16px;padding:6px 14px;margin:4px 0 14px}
+.plain-set{border:0;margin:8px 0 0;padding:16px;background:#fff;border-radius:16px;min-width:0}
+.plain-set legend{float:left;width:100%;padding:0;font-weight:800;font-size:16px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.presets button{margin:0;min-height:64px;border-radius:16px;border:2px solid #d5e0e5;background:#fff;font-weight:800;font-size:16px}
+.presets button[aria-checked=true]{border-color:#0f3d5c;background:#0f3d5c;color:#fff}
+.exact{background:#fff;border-radius:16px;padding:12px 16px}
+.exact summary{cursor:pointer;font-size:14px;color:#3d4f5a;min-height:28px}
+.exact .grid3{margin-top:10px}
+.wizard-nav{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));display:flex;gap:10px;padding:14px 0 6px;margin-top:14px;background:linear-gradient(#f3f6f700,#f3f6f7 30%)}
+.wizard-nav .primary{flex:2;margin:0} .wizard-nav .secondary{flex:1}
+
+/* Поездки */
+.trip-reason{font-size:15px;font-weight:600}
+.trip-list .trip{padding-right:80px}
+
+/* SOS */
+.sos-what{background:#fff;border-radius:16px;padding:14px 16px;margin:0}
+.sos-what textarea{min-height:64px}
+
+.panel legend,.plain-set legend{float:left;width:100%;margin-bottom:10px} .panel legend~*,.plain-set legend~*{clear:both}
+.pick.sacred,.pick.nature,.pick.settlement,.pick.camp{border-left-width:2px}
+.pick{display:flex;align-items:center;gap:10px}
+.pick::before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:#8a99a3}
+.pick.sacred::before{background:#7a4fb0} .pick.nature::before{background:#1e6b45} .pick.settlement::before{background:#0f3d5c} .pick.camp::before{background:#b0874f}
+.pick[aria-checked=true]::before{background:#fff}
+.pick.sacred,.pick.nature,.pick.settlement,.pick.camp{border-left-color:#d5e0e5}
+.pick[aria-checked=true]{border-color:#0f3d5c}

@@ -5,7 +5,7 @@ export interface Factor { code: string; segment: string; day: number; evidence: 
 export interface AssessResult {
   trip_id: string;
   risk: Risk;
-  segments: { id: string; distance_km: number; drive_min: number; edges?: string[] }[];
+  segments: { id: string; distance_km: number; drive_min: number; edges?: string[]; arrive_at?: string }[];
   factors: Factor[];
   mitigations: { code: string; param?: number }[];
   summary_ru?: string; summary_kk?: string; summary_en?: string;

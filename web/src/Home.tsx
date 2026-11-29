@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Art from './Art';
+import { byDanger } from './explain';
 import { dict } from './i18n';
 import { t001 } from './mocks';
 import { places, type Place } from './places';
@@ -49,7 +50,8 @@ export default function Home({ lang, go, latest, openTrip, create }:
         <button className={`trip ${latest.result.risk}`} onClick={() => openTrip(latest)}>
           <span className="trip-risk">{dict[lang].level[latest.result.risk]}</span>
           <strong>{latest.title[lang]}</strong>
-          <span className="muted">{latest.input.days[0].start_at.slice(0, 16).replace('T', ' ')}</span>
+          {(() => { const f = [...latest.result.factors].sort(byDanger)[0]; return f ? <span className="trip-reason">{dict[lang].factors[f.code]}</span> : null; })()}
+          <span className="muted">{latest.input.days[0].start_at.slice(8, 10)}.{latest.input.days[0].start_at.slice(5, 7)}, {latest.input.days[0].start_at.slice(11, 16)}</span>
         </button>
       ) : (
         <button className="trip red" onClick={() => openTrip(null)}>

@@ -1,3 +1,4 @@
+import { byDanger } from './explain';
 import { dict } from './i18n';
 import type { Lang, SavedTrip } from './types';
 
@@ -21,7 +22,8 @@ export default function Trips({ lang, trips, open, create, remove }:
           <button className={`trip ${tr.result.risk}`} onClick={() => open(tr)}>
             <span className="trip-risk">{d.level[tr.result.risk]}</span>
             <strong>{tr.title[lang]}</strong>
-            <span className="muted">{tr.input.days[0].start_at.slice(0, 16).replace('T', ' ')}{km ? `, ${Math.round(km)} ${d.km}` : ''}</span>
+            {(() => { const f = [...tr.result.factors].sort(byDanger)[0]; return f ? <span className="trip-reason">{d.factors[f.code]}{tr.result.factors.length > 1 ? ` +${tr.result.factors.length - 1}` : ''}</span> : null; })()}
+            <span className="muted">{tr.input.days[0].start_at.slice(8, 10)}.{tr.input.days[0].start_at.slice(5, 7)}, {tr.input.days[0].start_at.slice(11, 16)}{km ? ` · ${Math.round(km)} ${d.km}` : ''}</span>
           </button>
           <button className="text del" onClick={() => remove(tr.id)} aria-label={`${s.del}: ${tr.title[lang]}`}>{s.del}</button>
         </li>

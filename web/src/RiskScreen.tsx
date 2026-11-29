@@ -1,10 +1,28 @@
+import { useState } from 'react';
+import { byDanger, dur, explain, km, verdict } from './explain';
 import { dict } from './i18n';
 import type { AssessResult, GraphNode, L10n, Lang } from './types';
 
-const icon = { red: '⛔', yellow: '⚠️', green: '✅', insufficient_data: '❔' };
-const PARAM_UNIT: Record<string, L10n> = {
-  depart_earlier: { ru: 'мин раньше', kk: 'мин ерте', en: 'min earlier' },
-  add_water: { ru: 'л добавить', kk: 'л қосу', en: 'l to add' },
+const S = {
+  ru: {
+    todo: 'Что сделать перед выездом', why: 'Почему', route: 'Как поедете', depart: 'Выезд', more: 'Ещё', total: 'Всего',
+    edit: 'Изменить поездку', sos: 'Подготовить SOS', fix: 'Заполните, чтобы проверить поездку', note: 'Обстановка на маршруте может измениться: дороги, погода и работа заправок проверяются на месте.',
+    of: 'из', done: 'выполнено',
+  },
+  kk: {
+    todo: 'Жолға шықпас бұрын не істеу керек', why: 'Себебі', route: 'Қалай барасыз', depart: 'Шығу', more: 'Тағы', total: 'Барлығы',
+    edit: 'Сапарды өзгерту', sos: 'SOS дайындау', fix: 'Сапарды тексеру үшін толтырыңыз', note: 'Жолдағы жағдай өзгеруі мүмкін: жол, ауа райы және жанармай бекеттері орнында тексеріледі.',
+    of: '/', done: 'орындалды',
+  },
+  en: {
+    todo: 'Before you leave', why: 'Why', route: 'Your route', depart: 'Departure', more: 'More', total: 'Total',
+    edit: 'Edit trip', sos: 'Prepare SOS', fix: 'Fill in to check the trip', note: 'Conditions may change: check roads, weather and fuel stations on site.',
+    of: 'of', done: 'done',
+  },
+};
+const PARAM: Record<string, L10n> = {
+  depart_earlier: { ru: 'на {n} мин', kk: '{n} мин ерте', en: 'by {n} min' },
+  add_water: { ru: 'ещё {n} л', kk: 'тағы {n} л', en: '{n} l more' },
 };
 const FIELD: Record<string, L10n> = {
   water_l: { ru: 'Вода на поездку', kk: 'Сапарға су', en: 'Water for the trip' },
@@ -18,61 +36,109 @@ const FIELD: Record<string, L10n> = {
   'weather.gust_m_s': { ru: 'Порывы ветра', kk: 'Жел екпіні', en: 'Wind gusts' },
   'weather.rain_72h_mm': { ru: 'Осадки за 3 дня', kk: '3 күндегі жауын', en: 'Rain over 3 days' },
 };
-const fmtTime = (v: string) => (/^\d{4}-\d\d-\d\dT/.test(v) ? v.slice(11, 16) + (v.slice(8, 10) ? `, ${v.slice(8, 10)}.${v.slice(5, 7)}` : '') : v);
+const ICON = { red: '!', yellow: '!', green: '✓', insufficient_data: '?' };
 
-export default function RiskScreen({ result, lang, title, nodes = [], texts = {} }:
-  { result: AssessResult; lang: Lang; title?: string; nodes?: GraphNode[]; texts?: Record<string, L10n> }) {
-  const t = dict[lang];
-  const nm = (id: string) => id.split('-').map((x) => nodes.find((n) => n.id === x)?.name?.[lang] ?? x).join(' — ');
-  const where = (seg: string) => (seg === 'day' ? '' : nodes.length ? nm(seg) : seg.replace(/__/g, ' → '));
-  const summary = result[`summary_${lang}`];
+export default function RiskScreen({ result, lang, title, nodes = [], texts = {}, startAt, onEdit, onSos }: {
+  result: AssessResult; lang: Lang; title?: string; nodes?: GraphNode[]; texts?: Record<string, L10n>;
+  startAt?: string; onEdit?: () => void; onSos?: () => void;
+}) {
+  const t = S[lang], d = dict[lang];
+  const [checked, setChecked] = useState<string[]>([]);
+  const name = (id: string) => nodes.find((n) => n.id === id)?.name?.[lang] ?? id;
+  const BACK = { ru: 'туда и обратно', kk: 'бару-қайту', en: 'there and back' };
+  const where = (seg: string) => {
+    if (seg === 'day') return '';
+    const parts = (seg.includes('__') ? seg.split('__') : seg.split('-')).map(name);
+    return parts.length === 2 && parts[0] === parts[1] ? `${parts[0]}, ${BACK[lang]}` : parts.join(' → ');
+  };
+  const factors = [...result.factors].sort(byDanger);
+  const main = factors.filter((f) => f.code !== 'sacred_site_rules');
+
+  // Хронология: точки и время прибытия по накопленному времени в пути
+  const stops: { name: string; time?: string; km?: number; min?: number }[] = [];
+  if (result.segments.length) {
+    let tm = startAt ? new Date(startAt).getTime() : NaN;
+    const first = result.segments[0].id.split('-')[0];
+    stops.push({ name: name(first), time: startAt?.slice(11, 16) });
+    for (const s of result.segments) {
+      tm += s.drive_min * 60e3;
+      const to = s.id.split('-').slice(-1)[0];
+      const at = s.arrive_at ? s.arrive_at.slice(11, 16) : Number.isNaN(tm) ? undefined : new Date(tm + 5 * 3600e3).toISOString().slice(11, 16);
+      stops.push({ name: name(to), time: at, km: s.distance_km, min: s.drive_min });
+    }
+  }
+  const totalKm = result.segments.reduce((a, s) => a + s.distance_km, 0);
+  const totalMin = result.segments.reduce((a, s) => a + s.drive_min, 0);
+
   return (
-    <>
-      {title && <p className="trip-title">{title}</p>}
-      <section className={`level ${result.risk}`} role="status">
-        <span aria-hidden="true">{icon[result.risk]}</span>
-        <h2>{t.level[result.risk]}</h2>
+    <div className="risk">
+      <section className={`verdict ${result.risk}`} role="status">
+        {title && <p className="verdict-title">{title}</p>}
+        <div className="verdict-row">
+          <span className="verdict-icon" aria-hidden="true">{ICON[result.risk]}</span>
+          <h2>{d.level[result.risk]}</h2>
+        </div>
+        <p>{verdict[result.risk][lang]}</p>
+        {main[0] && <p className="verdict-main">{d.factors[main[0].code]}{main.length > 1 ? ` · ${t.more} ${main.length - 1}` : ''}</p>}
       </section>
 
       {result.risk === 'insufficient_data' ? (
-        <section className="card">
-          <h3>{t.missing}</h3>
-          {result.missing?.map((m) => <p key={m}><b>{FIELD[m]?.[lang] ?? m}</b></p>)}
+        <section className="block">
+          <h3>{t.fix}</h3>
+          <ul className="plain">{result.missing?.map((m) => <li key={m}>{FIELD[m]?.[lang] ?? m}</li>)}</ul>
+          {onEdit && <button className="primary" onClick={onEdit}>{t.edit}</button>}
         </section>
-      ) : (
-        <>
-          {result.mitigations.length > 0 && (
-            <section className="card todo">
-              <h3>{t.todo}</h3>
-              <ul>{result.mitigations.map((m) => (
-                <li key={m.code + (m.param ?? '')}>{texts[m.code]?.[lang] ?? t.mitigations[m.code] ?? m.code}
-                  {m.param !== undefined && <b> ({m.param} {PARAM_UNIT[m.code]?.[lang] ?? ''})</b>}</li>
-              ))}</ul>
-            </section>
-          )}
-          <section className="card">
+      ) : (<>
+        {result.mitigations.length > 0 && (
+          <section className="block">
+            <div className="block-head"><h3>{t.todo}</h3><span className="muted">{checked.length} {t.of} {result.mitigations.length}</span></div>
+            <ul className="checklist">{result.mitigations.map((m) => {
+              const key = m.code + (m.param ?? '');
+              const p = m.param !== undefined && PARAM[m.code] ? ` ${PARAM[m.code][lang].replace('{n}', String(m.param))}` : '';
+              return (
+                <li key={key}>
+                  <label>
+                    <input type="checkbox" checked={checked.includes(key)} onChange={(e) => setChecked(e.target.checked ? [...checked, key] : checked.filter((x) => x !== key))} />
+                    <span>{(texts[m.code]?.[lang] ?? m.code).replace(/\.$/, '')}{p && <b>{p}</b>}.</span>
+                  </label>
+                </li>
+              );
+            })}</ul>
+          </section>
+        )}
+
+        {factors.length > 0 && (
+          <section className="block">
             <h3>{t.why}</h3>
-            {result.factors.length === 0 && <p>{t.none}</p>}
-            {result.factors.map((f) => (
-              <div className="factor" key={`${f.code}-${f.segment}-${f.day}`}>
-                <strong>{t.factors[f.code] ?? f.code}</strong>
-                <p className="muted">{t.day} {f.day}{where(f.segment) && `: ${where(f.segment).replace(/ — /g, ' → ')}`}</p>
-                {Object.keys(f.evidence).length > 0 && f.code !== 'sacred_site_rules' && (
-                  <dl>{Object.entries(f.evidence).map(([k, v]) => (
-                    <div key={k}><dt>{t.evidence[k] ?? k}</dt>
-                      <dd>{typeof v === 'string' ? fmtTime(v) : v}{k.endsWith('_km') ? ` ${t.km}` : k.endsWith('_min') ? ` ${t.min}` : ''}</dd></div>
-                  ))}</dl>
-                )}
-              </div>
-            ))}
+            <ul className="reasons">{factors.map((f) => (
+              <li key={`${f.code}-${f.segment}-${f.day}`} className={f.code === 'sacred_site_rules' ? 'info' : ''}>
+                <strong>{d.factors[f.code] ?? f.code}</strong>
+                <p>{explain(f, lang)}</p>
+                {where(f.segment) && <span className="muted">{where(f.segment)}</span>}
+              </li>
+            ))}</ul>
           </section>
-          {summary && <p className="summary">{summary}</p>}
-          <section className="card">
-            <h3>{t.route}</h3>
-            {result.segments.map((s) => <p key={s.id}>{nodes.length ? nm(s.id).replace(/ — /g, ' → ') : s.id}: {s.distance_km} {t.km}, {Math.floor(s.drive_min / 60)} {({ ru: 'ч', kk: 'сағ', en: 'h' })[lang]} {s.drive_min % 60} {t.min}</p>)}
+        )}
+
+        {stops.length > 1 && (
+          <section className="block">
+            <div className="block-head"><h3>{t.route}</h3><span className="muted">{km(totalKm, lang)}, {dur(totalMin, lang)}</span></div>
+            <ol className="timeline">{stops.map((s, i) => (
+              <li key={i}>
+                <span className="tl-time">{s.time ?? ''}</span>
+                <span className="tl-dot" aria-hidden="true" />
+                <span className="tl-body"><b>{s.name}</b>{s.km !== undefined && <span className="muted">{km(s.km, lang)}, {dur(s.min!, lang)}</span>}</span>
+              </li>
+            ))}</ol>
           </section>
-        </>
-      )}
-    </>
+        )}
+
+        <div className="actions">
+          {onEdit && <button className="secondary" onClick={onEdit}>{t.edit}</button>}
+          {onSos && <button className="secondary" onClick={onSos}>{t.sos}</button>}
+        </div>
+      </>)}
+      <p className="hint">{t.note}</p>
+    </div>
   );
 }

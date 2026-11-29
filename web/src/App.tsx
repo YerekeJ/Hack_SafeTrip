@@ -63,8 +63,9 @@ export default function App() {
 
       {page === 'home' && <Home lang={lang} go={setPage} latest={trips[0]} openTrip={openTrip} create={create} />}
       {page === 'risk' && (current
-        ? <RiskScreen result={current.result} lang={lang} title={current.title[lang]} nodes={nodes} texts={texts} />
-        : <RiskScreen result={t001} lang={lang} title={`${dict[lang].demo} T-001`} texts={texts} />)}
+        ? <RiskScreen result={current.result} lang={lang} title={current.title[lang]} nodes={nodes} texts={texts} startAt={current.input.days[0].start_at}
+            onEdit={() => create(current.input.days[0].nodes[1])} onSos={() => setPage('sos')} />
+        : <RiskScreen result={t001} lang={lang} title={`${dict[lang].demo} T-001`} texts={texts} startAt="2026-11-28T14:00:00+05:00" onEdit={() => create()} />)}
       {page === 'create' && <CreateTrip lang={lang} preset={preset} profile={profile} onDone={(tr) => { setTrips(saveTrip(tr)); openTrip(tr); }} />}
       {page === 'trips' && <Trips lang={lang} trips={trips} open={openTrip} create={() => create()} remove={(id) => setTrips(deleteTrip(id))} />}
       {page === 'sos' && <SOS lang={lang} trip={current ?? trips[0]} nodes={nodes} profile={profile} />}
@@ -77,7 +78,6 @@ export default function App() {
         </section>
       )}
 
-      <footer>{dict[lang].changes}<br />{dict[lang].dataDate}: {dict[lang].noDate}</footer>
 
       {!['assistant', 'create', 'sos'].includes(page) && (
         <button className="fab" aria-label={t.assistant} onClick={() => setPage('assistant')}>✦</button>

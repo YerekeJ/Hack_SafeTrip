@@ -119,6 +119,7 @@ def assess_trip(trip, graph, include_edges=False):
             for e in path:
                 steps.append((d["day"], sid, e))
             t += timedelta(minutes=drive)
+            segments[-1]["arrive_at"] = t.isoformat()
             day_drive += drive
             arrivals.append((d["day"], b, t))
             t += timedelta(minutes=stops.get(b, 0))
@@ -228,7 +229,7 @@ def assess_trip(trip, graph, include_edges=False):
 
     mitigations = measures_for(f.items, trip)
     out = {"trip_id": trip_id, "risk": risk,
-           "segments": [{k: s[k] for k in (("id", "distance_km", "drive_min", "edges") if include_edges
+           "segments": [{k: s[k] for k in (("id", "distance_km", "drive_min", "edges", "arrive_at") if include_edges
                                             else ("id", "distance_km", "drive_min"))} for s in segments],
            "factors": f.items, "mitigations": mitigations}
     out.update(summaries(risk, f.items, avail_start=float(veh["full_range_km"]) * float(veh["fuel_fraction"])))
