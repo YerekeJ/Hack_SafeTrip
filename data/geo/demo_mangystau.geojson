@@ -1226,6 +1226,513 @@
 "surface": "grader",
 "open_terrain": true
 }
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.157766,
+43.732734
+]
+},
+"properties": {
+"node_id": "koshkar",
+"name": {
+"ru": "Некрополь Кошкар ата",
+"kk": "Қошқар ата қорымы",
+"en": "Koshkar Ata necropolis"
+},
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+54.084647,
+43.596069
+]
+},
+"properties": {
+"node_id": "oglandy",
+"name": {
+"ru": "Захоронение Огланды ата",
+"kk": "Оғыланды ата жерленген жер",
+"en": "Oglandy Ata Burial"
+},
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+50.9945,
+44.463258
+]
+},
+"properties": {
+"node_id": "kenty",
+"name": {
+"ru": "Некрополь Кенты-баба",
+"kk": "Кенті баба қорымы",
+"en": "Kenty-Baba necropolis"
+},
+"type": "sacred"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+50.267,
+44.517
+]
+},
+"properties": {
+"node_id": "fort_shevchenko",
+"name": {
+"ru": "Форт-Шевченко",
+"kk": "Форт-Шевченко",
+"en": "Fort-Shevchenko"
+},
+"type": "settlement"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+50.264725,
+44.502925
+]
+},
+"properties": {
+"node_id": "shevchenko",
+"name": {
+"ru": "Мемориальный комплекс Т.Г.Шевченко (1847-1857 гг.)",
+"kk": "Т.Г.Шевченко (1847-1857 жж.) мемориалды кешені, 1932 ж.",
+"en": "Memorial of T. G. Shevchenko (1847-1857) (1932)"
+},
+"type": "museum"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.987128,
+44.246875
+]
+},
+"properties": {
+"node_id": "kyzylkala",
+"name": {
+"ru": "Городище Кызылкала",
+"kk": "Қызылқала қалашығы",
+"en": "Kyzylkala Settlement"
+},
+"type": "museum"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+51.992958,
+44.216011
+]
+},
+"properties": {
+"node_id": "samal",
+"name": {
+"ru": "Урочище Самал",
+"kk": "Самал шатқалы",
+"en": "Samal canyon"
+},
+"type": "nature"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.17,
+43.65
+],
+[
+51.157766,
+43.732734
+]
+]
+},
+"properties": {
+"id": "aktau__koshkar",
+"from": "aktau",
+"to": "koshkar",
+"length_km": 17,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.157766,
+43.732734
+],
+[
+51.17,
+43.65
+]
+]
+},
+"properties": {
+"id": "koshkar__aktau",
+"from": "koshkar",
+"to": "aktau",
+"length_km": 17,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.070158,
+43.597133
+],
+[
+54.084647,
+43.596069
+]
+]
+},
+"properties": {
+"id": "beket__oglandy",
+"from": "beket",
+"to": "oglandy",
+"length_km": 1.5,
+"surface": "dirt",
+"no_coverage": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+54.084647,
+43.596069
+],
+[
+54.070158,
+43.597133
+]
+]
+},
+"properties": {
+"id": "oglandy__beket",
+"from": "oglandy",
+"to": "beket",
+"length_km": 1.5,
+"surface": "dirt",
+"no_coverage": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.00975,
+44.471722
+],
+[
+50.9945,
+44.463258
+]
+]
+},
+"properties": {
+"id": "sultan_epe__kenty",
+"from": "sultan_epe",
+"to": "kenty",
+"length_km": 2.0,
+"surface": "dirt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+50.9945,
+44.463258
+],
+[
+51.00975,
+44.471722
+]
+]
+},
+"properties": {
+"id": "kenty__sultan_epe",
+"from": "kenty",
+"to": "sultan_epe",
+"length_km": 2.0,
+"surface": "dirt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.00975,
+44.471722
+],
+[
+50.267,
+44.517
+]
+]
+},
+"properties": {
+"id": "sultan_epe__fort_shevchenko",
+"from": "sultan_epe",
+"to": "fort_shevchenko",
+"length_km": 57,
+"surface": "grader"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+50.267,
+44.517
+],
+[
+51.00975,
+44.471722
+]
+]
+},
+"properties": {
+"id": "fort_shevchenko__sultan_epe",
+"from": "fort_shevchenko",
+"to": "sultan_epe",
+"length_km": 57,
+"surface": "grader"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+50.267,
+44.517
+],
+[
+50.264725,
+44.502925
+]
+]
+},
+"properties": {
+"id": "fort_shevchenko__shevchenko",
+"from": "fort_shevchenko",
+"to": "shevchenko",
+"length_km": 1,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+50.264725,
+44.502925
+],
+[
+50.267,
+44.517
+]
+]
+},
+"properties": {
+"id": "shevchenko__fort_shevchenko",
+"from": "shevchenko",
+"to": "fort_shevchenko",
+"length_km": 1,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.1688,
+44.1388
+],
+[
+51.992958,
+44.216011
+]
+]
+},
+"properties": {
+"id": "shetpe__samal",
+"from": "shetpe",
+"to": "samal",
+"length_km": 18,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.992958,
+44.216011
+],
+[
+52.1688,
+44.1388
+]
+]
+},
+"properties": {
+"id": "samal__shetpe",
+"from": "samal",
+"to": "shetpe",
+"length_km": 18,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+52.1688,
+44.1388
+],
+[
+51.987128,
+44.246875
+]
+]
+},
+"properties": {
+"id": "shetpe__kyzylkala",
+"from": "shetpe",
+"to": "kyzylkala",
+"length_km": 20,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.987128,
+44.246875
+],
+[
+52.1688,
+44.1388
+]
+]
+},
+"properties": {
+"id": "kyzylkala__shetpe",
+"from": "kyzylkala",
+"to": "shetpe",
+"length_km": 20,
+"surface": "dirt",
+"open_terrain": true
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+51.17,
+43.65
+],
+[
+50.267,
+44.517
+]
+]
+},
+"properties": {
+"id": "aktau__fort_shevchenko",
+"from": "aktau",
+"to": "fort_shevchenko",
+"length_km": 132,
+"surface": "asphalt"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+50.267,
+44.517
+],
+[
+51.17,
+43.65
+]
+]
+},
+"properties": {
+"id": "fort_shevchenko__aktau",
+"from": "fort_shevchenko",
+"to": "aktau",
+"length_km": 132,
+"surface": "asphalt"
+}
 }
 ]
 }
