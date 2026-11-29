@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Обёртка CLI из ТЗ: safetrip assess|ask ...
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PYTHONPATH="$DIR/engine${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m safetrip "$@"
