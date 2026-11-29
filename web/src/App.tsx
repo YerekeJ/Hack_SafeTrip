@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { deleteTrip, fetchMitigations, fetchNodes, loadTrips, saveTrip } from './api';
+import { deleteTrip, fetchMitigations, fetchNodes, loadProfile, loadTrips, saveTrip } from './api';
+import MapScreen from './MapScreen';
+import Profile from './Profile';
 import CreateTrip from './CreateTrip';
 import Home from './Home';
 import SOS from './SOS';
@@ -28,6 +30,7 @@ export default function App() {
   const [current, setCurrent] = useState<SavedTrip | null>(null);
   const [preset, setPreset] = useState<string | undefined>();
   const [nodes, setNodes] = useState<GraphNode[]>([]);
+  const [profile, setProfile] = useState(loadProfile);
   const [texts, setTexts] = useState<Record<string, L10n>>({});
   useEffect(() => {
     fetchNodes().then(setNodes).catch(() => {});
@@ -62,10 +65,12 @@ export default function App() {
       {page === 'risk' && (current
         ? <RiskScreen result={current.result} lang={lang} title={current.title[lang]} nodes={nodes} texts={texts} />
         : <RiskScreen result={t001} lang={lang} title={`${dict[lang].demo} T-001`} texts={texts} />)}
-      {page === 'create' && <CreateTrip lang={lang} preset={preset} onDone={(tr) => { setTrips(saveTrip(tr)); openTrip(tr); }} />}
+      {page === 'create' && <CreateTrip lang={lang} preset={preset} profile={profile} onDone={(tr) => { setTrips(saveTrip(tr)); openTrip(tr); }} />}
       {page === 'trips' && <Trips lang={lang} trips={trips} open={openTrip} create={() => create()} remove={(id) => setTrips(deleteTrip(id))} />}
-      {page === 'sos' && <SOS lang={lang} trip={current ?? trips[0]} nodes={nodes} />}
-      {!['home', 'risk', 'create', 'trips', 'sos'].includes(page) && (
+      {page === 'sos' && <SOS lang={lang} trip={current ?? trips[0]} nodes={nodes} profile={profile} />}
+      {page === 'map' && <MapScreen lang={lang} trip={current ?? trips[0]} create={create} />}
+      {page === 'profile' && <Profile lang={lang} setLang={setLang} profile={profile} setProfile={setProfile} onCleared={() => { setTrips([]); setCurrent(null); setProfile(loadProfile()); }} />}
+      {!['home', 'risk', 'create', 'trips', 'sos', 'map', 'profile'].includes(page) && (
         <section className="card">
           <p>{t.soon}</p>
           <button onClick={() => setPage('home')}>← {t.back}</button>

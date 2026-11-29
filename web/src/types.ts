@@ -5,7 +5,7 @@ export interface Factor { code: string; segment: string; day: number; evidence: 
 export interface AssessResult {
   trip_id: string;
   risk: Risk;
-  segments: { id: string; distance_km: number; drive_min: number }[];
+  segments: { id: string; distance_km: number; drive_min: number; edges?: string[] }[];
   factors: Factor[];
   mitigations: { code: string; param?: number }[];
   summary_ru?: string; summary_kk?: string; summary_en?: string;
@@ -22,3 +22,8 @@ export interface TripInput {
   fuel_stations: string[]; sacred_points: string[]; node_types: Record<string, string>;
 }
 export interface SavedTrip { id: string; created: string; title: L10n; input: TripInput; result: AssessResult }
+export interface Profile {
+  drive: '4WD' | '2WD'; range: string; car: string; people: number; vehicles: number;
+  contactName: string; contactPhone: string;
+}
+export interface Health { ok: boolean; graph: string; nodes: number; edges: number; updated?: string | null; note?: string | null }

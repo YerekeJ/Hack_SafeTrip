@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { assess, fetchNodes } from './api';
-import type { GraphNode, Lang, SavedTrip, TripInput } from './types';
+import type { GraphNode, Lang, Profile, SavedTrip, TripInput } from './types';
 
 const S = {
   ru: {
@@ -55,7 +55,7 @@ function Stepper({ label, value, set, min, max, lang }: { label: string; value: 
   );
 }
 
-export default function CreateTrip({ lang, preset, onDone }: { lang: Lang; preset?: string; onDone: (t: SavedTrip) => void }) {
+export default function CreateTrip({ lang, preset, profile, onDone }: { lang: Lang; preset?: string; profile: Profile; onDone: (t: SavedTrip) => void }) {
   const t = S[lang];
   const [nodes, setNodes] = useState<GraphNode[] | null>(null);
   const [loadErr, setLoadErr] = useState(false);
@@ -63,11 +63,11 @@ export default function CreateTrip({ lang, preset, onDone }: { lang: Lang; prese
   const [to, setTo] = useState(preset ?? '');
   const [roundTrip, setRoundTrip] = useState(false);
   const [start, setStart] = useState(tomorrow8());
-  const [drive, setDrive] = useState<'4WD' | '2WD'>('4WD');
-  const [range, setRange] = useState('600');
+  const [drive, setDrive] = useState<'4WD' | '2WD'>(profile.drive);
+  const [range, setRange] = useState(profile.range);
   const [fuel, setFuel] = useState(100);
-  const [people, setPeople] = useState(2);
-  const [cars, setCars] = useState(1);
+  const [people, setPeople] = useState(profile.people);
+  const [cars, setCars] = useState(profile.vehicles);
   const [water, setWater] = useState('10');
   const [temp, setTemp] = useState('20');
   const [gust, setGust] = useState('5');

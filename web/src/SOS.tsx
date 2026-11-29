@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { buildSos, MAX_SOS } from './sos';
-import type { GraphNode, Lang, SavedTrip } from './types';
+import type { GraphNode, Lang, Profile, SavedTrip } from './types';
 
 const S = {
   ru: {
@@ -47,11 +47,11 @@ function load(): Partial<Draft> {
 }
 const num = (v: string) => (v.trim() === '' || Number.isNaN(Number(v.replace(',', '.'))) ? null : Number(v.replace(',', '.')));
 
-export default function SOS({ lang, trip, nodes }: { lang: Lang; trip?: SavedTrip; nodes: GraphNode[] }) {
+export default function SOS({ lang, trip, nodes, profile }: { lang: Lang; trip?: SavedTrip; nodes: GraphNode[]; profile: Profile }) {
   const t = S[lang];
   const saved = useMemo(load, []);
   const [d, setD] = useState<Draft>({
-    lat: saved.lat ?? '', lon: saved.lon ?? '', note: saved.note ?? '', car: saved.car ?? (trip ? trip.input.vehicle.drive : ''),
+    lat: saved.lat ?? '', lon: saved.lon ?? '', note: saved.note ?? '', car: saved.car || profile.car || (trip ? trip.input.vehicle.drive : ''),
     people: saved.people ?? String(trip?.input.people ?? ''), water: saved.water ?? String(trip?.input.water_l ?? ''),
     returnAt: saved.returnAt ?? '',
   });
@@ -136,7 +136,7 @@ export default function SOS({ lang, trip, nodes }: { lang: Lang; trip?: SavedTri
         ) : <p className="muted">{t.noTrip}</p>}
         <label className="field">{t.ret}<input type="datetime-local" value={d.returnAt} onChange={set('returnAt')} /></label>
         <p className="hint">{t.retHint}</p>
-        {trip && <a className="secondary wide" href={`sms:?body=${encodeURIComponent(planText)}`}>{t.share}</a>}
+        {trip && <a className="secondary wide" href={`sms:${profile.contactPhone.replace(/[^\d+]/g, '')}?body=${encodeURIComponent(planText)}`}>{t.share}{profile.contactName ? `: ${profile.contactName}` : ''}</a>}
       </fieldset>
     </div>
   );

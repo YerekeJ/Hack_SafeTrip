@@ -77,7 +77,7 @@ def _r1(x):
     return round(x + 1e-9, 1)
 
 
-def assess_trip(trip, graph):
+def assess_trip(trip, graph, include_edges=False):
     trip_id = trip.get("trip_id")
     missing = _required_missing(trip)
     if missing:
@@ -228,7 +228,8 @@ def assess_trip(trip, graph):
 
     mitigations = measures_for(f.items, trip)
     out = {"trip_id": trip_id, "risk": risk,
-           "segments": [{k: s[k] for k in ("id", "distance_km", "drive_min")} for s in segments],
+           "segments": [{k: s[k] for k in (("id", "distance_km", "drive_min", "edges") if include_edges
+                                            else ("id", "distance_km", "drive_min"))} for s in segments],
            "factors": f.items, "mitigations": mitigations}
     out.update(summaries(risk, f.items, avail_start=float(veh["full_range_km"]) * float(veh["fuel_fraction"])))
     return out

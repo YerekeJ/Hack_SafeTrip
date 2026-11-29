@@ -1,4 +1,4 @@
-import type { AssessResult, GraphNode, L10n, SavedTrip, TripInput } from './types';
+import type { AssessResult, GraphNode, Health, L10n, Profile, SavedTrip, TripInput } from './types';
 
 async function get<T>(url: string): Promise<T> {
   const r = await fetch(url);
@@ -27,4 +27,20 @@ export function deleteTrip(id: string) {
   const all = loadTrips().filter((x) => x.id !== id);
   try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* ignore */ }
   return all;
+}
+
+export const fetchHealth = () => get<Health>('/api/health');
+export const fetchGraph = () => get<GeoJSON>('/api/graph');
+export interface GeoJSON { features: { geometry: { type: string; coordinates: number[] | number[][] }; properties: Record<string, unknown> }[] }
+
+const PKEY = 'safetrip.profile';
+export const defaultProfile: Profile = { drive: '4WD', range: '600', car: '', people: 2, vehicles: 1, contactName: '', contactPhone: '' };
+export function loadProfile(): Profile {
+  try { return { ...defaultProfile, ...JSON.parse(localStorage.getItem(PKEY) || '{}') }; } catch { return defaultProfile; }
+}
+export function saveProfile(p: Profile) {
+  try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch { /* только в памяти */ }
+}
+export function clearAll() {
+  try { ['safetrip.trips', 'safetrip.sos', PKEY].forEach((k) => localStorage.removeItem(k)); } catch { /* ignore */ }
 }
