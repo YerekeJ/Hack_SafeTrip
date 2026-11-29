@@ -18,7 +18,7 @@ React, Vite, TypeScript, nginx, шрифт Manrope (SIL OFL, через Fontsour
 
 ## Расчёт риска (assess)
 Python 3.10+, без внешних библиотек.
-- Тесты (контрольные случаи ТЗ): `make test`
+- Тесты расчёта (контрольные случаи ТЗ): `make test`; тесты SOS: `cd web && npm test`
 - Пример T-001: `make demo`
 - CLI: `bin/safetrip assess --trips trips.jsonl [--graph roads.geojson] --out assess.jsonl`
   (Windows: `set PYTHONPATH=engine` и `python -m safetrip assess ...`)

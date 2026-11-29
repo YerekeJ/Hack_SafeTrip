@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { deleteTrip, fetchMitigations, fetchNodes, loadTrips, saveTrip } from './api';
 import CreateTrip from './CreateTrip';
 import Home from './Home';
+import SOS from './SOS';
 import Trips from './Trips';
 import { dict } from './i18n';
 import { t001 } from './mocks';
@@ -63,17 +64,17 @@ export default function App() {
         : <RiskScreen result={t001} lang={lang} title={`${dict[lang].demo} T-001`} texts={texts} />)}
       {page === 'create' && <CreateTrip lang={lang} preset={preset} onDone={(tr) => { setTrips(saveTrip(tr)); openTrip(tr); }} />}
       {page === 'trips' && <Trips lang={lang} trips={trips} open={openTrip} create={() => create()} remove={(id) => setTrips(deleteTrip(id))} />}
-      {!['home', 'risk', 'create', 'trips'].includes(page) && (
+      {page === 'sos' && <SOS lang={lang} trip={current ?? trips[0]} nodes={nodes} />}
+      {!['home', 'risk', 'create', 'trips', 'sos'].includes(page) && (
         <section className="card">
           <p>{t.soon}</p>
-          {page === 'sos' && <p><a className="call" href="tel:112">{t.call}</a></p>}
           <button onClick={() => setPage('home')}>← {t.back}</button>
         </section>
       )}
 
       <footer>{dict[lang].changes}<br />{dict[lang].dataDate}: {dict[lang].noDate}</footer>
 
-      {page !== 'assistant' && page !== 'create' && (
+      {!['assistant', 'create', 'sos'].includes(page) && (
         <button className="fab" aria-label={t.assistant} onClick={() => setPage('assistant')}>✦</button>
       )}
       <nav className="tabs">{tabs.map((p) => (

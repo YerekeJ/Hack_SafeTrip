@@ -12,7 +12,7 @@ export interface AssessResult {
   /** Предложение (в ТЗ имя поля не задано): недостающие поля при insufficient_data */
   missing?: string[];
 }
-export interface GraphNode { id: string; name: L10n | null; type: string | null }
+export interface GraphNode { id: string; name: L10n | null; type: string | null; coords?: [number, number] | null }
 export interface TripInput {
   trip_id: string;
   days: { day: number; nodes: string[]; start_at: string; stops?: { node: string; duration_min: number }[] }[];
