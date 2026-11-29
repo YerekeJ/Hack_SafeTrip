@@ -158,11 +158,11 @@ export default function MapScreen({ lang, trip, create }: { lang: Lang; trip?: S
             </g>
           ))}
         </svg>
-        <div className="map-zoom">
+      </div>
+      <div className="map-zoom">
           <button aria-label={t.zoomIn} onClick={() => zoom(1 / 1.5)}>+</button>
           <button aria-label={t.zoomOut} onClick={() => zoom(1.5)}>−</button>
           <button aria-label={t.reset} onClick={() => setBox(g.full)}>⤢</button>
-        </div>
       </div>
 
       <details className="legend">
