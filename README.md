@@ -5,6 +5,8 @@
 Пока нет: формы поездки, SOS, помощника, связи с бэкендом, service worker.
 
 ## Запуск
+- Docker (основной способ): `docker compose up --build`, затем http://localhost:8080
+- Проверка без сети, как у жюри: `docker run --rm --network none safetrip safetrip assess --trips data/trips/sample_t001.jsonl --graph data/geo/sample_t001.geojson --out /dev/stdout`
 - Разработка: `cd web && npm ci && npm run dev`
 - Ubuntu VM: `sudo bash /path/to/repo/install.sh` (порт 8080, другой: `sudo PORT=8090 bash ...`). Для установки нужен интернет.
 
