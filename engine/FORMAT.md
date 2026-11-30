@@ -30,3 +30,9 @@ properties: id, from, to, length_km, surface (asphalt|grader|dirt|offroad; по�
   части: route (км, время, прибытие), arrival, sun (закат в точке), fuel, coverage, vehicle, long_drive, sor.
 - Поездки для вопросов с расчётом: data/trips/qa_trips.jsonl (QT-1…QT-5). Цифры в эталонах посчитаны движком assess.
 - Проверка: python3 scripts/validate_qa.py
+
+## Соры, нарисованные вручную (data/geo/sor_manual.geojson)
+- FeatureCollection из Polygon или MultiPolygon, у каждого `properties.name` (например «Тузбаир»).
+- Рисуются по спутниковой подложке на geojson.io: только видимая граница сора, без запаса.
+- Если файл лежит рядом с графом, `Graph.load` сам ставит `sor=true` всем рёбрам, которые заходят в полигон
+  (вершина внутри или пересечение границы). Затем sor_wet считается как обычно: осадки за 72 ч больше 5 мм.

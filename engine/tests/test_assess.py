@@ -187,6 +187,29 @@ class Other(unittest.TestCase):
         self.assertEqual(r["segments"][0]["distance_km"], 5)
 
 
+class SorPolygons(unittest.TestCase):
+    def test_edge_into_polygon_gets_sor(self):
+        from safetrip.graph import line_hits_polygon
+        sq = [[[53.0, 44.0], [53.2, 44.0], [53.2, 44.1], [53.0, 44.1], [53.0, 44.0]]]
+        self.assertTrue(line_hits_polygon([[52.9, 44.05], [53.1, 44.05]], sq))   # конец внутри
+        self.assertTrue(line_hits_polygon([[52.9, 44.05], [53.3, 44.05]], sq))   # проходит насквозь
+        self.assertFalse(line_hits_polygon([[52.0, 44.05], [52.5, 44.05]], sq))  # мимо
+
+    def test_graph_load_reads_sor_manual(self):
+        d = tempfile.mkdtemp()
+        gj = {"type": "FeatureCollection", "features": [
+            {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[52.9, 44.05], [53.1, 44.05]]},
+             "properties": edge("E1", "A", "B", 20, "dirt")},
+            {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[52.0, 44.05], [52.5, 44.05]]},
+             "properties": edge("E2", "C", "D", 40)}]}
+        sor = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Тузбаир"},
+               "geometry": {"type": "Polygon", "coordinates": [[[53.0, 44.0], [53.2, 44.0], [53.2, 44.1], [53.0, 44.1], [53.0, 44.0]]]}}]}
+        json.dump(gj, open(f"{d}/roads.geojson", "w"))
+        json.dump(sor, open(f"{d}/sor_manual.geojson", "w"), ensure_ascii=False)
+        g = Graph.load(f"{d}/roads.geojson")
+        self.assertEqual((g.edges["E1"].flags["sor"], g.edges["E2"].flags["sor"]), (True, False))
+
+
 class CLI(unittest.TestCase):
     def test_cli_t001(self):
         d = tempfile.mkdtemp()
