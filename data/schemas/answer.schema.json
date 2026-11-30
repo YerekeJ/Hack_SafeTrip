@@ -1,0 +1,29 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Ответ ask",
+ "type": "object",
+ "properties": {
+  "qid": {
+   "type": "string"
+  },
+  "answer": {
+   "type": "string"
+  },
+  "citations": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^(kb:place:[a-z0-9_]+#[a-z_]+|calc:[^#]+#[a-z_]+)$"
+   }
+  },
+  "abstained": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "qid",
+  "answer",
+  "citations",
+  "abstained"
+ ]
+}

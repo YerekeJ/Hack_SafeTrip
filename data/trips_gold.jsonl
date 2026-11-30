@@ -1,0 +1,50 @@
+{"trip_id": "TR-01", "risk": "green", "factors": [{"code": "sacred_site_rules", "segment": "koshkar", "day": 1}], "mitigations": [{"code": "follow_site_rules"}]}
+{"trip_id": "TR-02", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-03", "risk": "green", "factors": [{"code": "sacred_site_rules", "segment": "shakpak", "day": 1}], "mitigations": [{"code": "follow_site_rules"}]}
+{"trip_id": "TR-04", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-05", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-06", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-07", "risk": "green", "factors": [{"code": "sacred_site_rules", "segment": "karaman", "day": 1}], "mitigations": [{"code": "follow_site_rules"}]}
+{"trip_id": "TR-08", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-09", "risk": "yellow", "factors": [{"code": "no_coverage_long", "segment": "senek-beket", "day": 1}, {"code": "sacred_site_rules", "segment": "beket", "day": 1}], "mitigations": [{"code": "leave_route_plan"}, {"code": "follow_site_rules"}]}
+{"trip_id": "TR-10", "risk": "yellow", "factors": [{"code": "no_coverage_long", "segment": "senek-beket", "day": 1}, {"code": "sacred_site_rules", "segment": "beket", "day": 1}], "mitigations": [{"code": "leave_route_plan"}, {"code": "follow_site_rules"}]}
+{"trip_id": "TR-11", "risk": "red", "factors": [{"code": "fuel_gap", "segment": "aktau-beket", "day": 1}, {"code": "no_coverage_long", "segment": "senek-beket", "day": 1}, {"code": "sacred_site_rules", "segment": "beket", "day": 1}], "mitigations": [{"code": "fuel_at_start"}, {"code": "leave_route_plan"}, {"code": "follow_site_rules"}]}
+{"trip_id": "TR-12", "risk": "red", "factors": [{"code": "fuel_gap", "segment": "aktau-shakpak", "day": 1}, {"code": "sacred_site_rules", "segment": "shakpak", "day": 1}], "mitigations": [{"code": "fuel_at_start"}, {"code": "follow_site_rules"}]}
+{"trip_id": "TR-13", "risk": "green", "factors": [{"code": "sacred_site_rules", "segment": "shakpak", "day": 1}], "mitigations": [{"code": "follow_site_rules"}]}
+{"trip_id": "TR-14", "risk": "red", "factors": [{"code": "fuel_gap", "segment": "aktau-fort_shevchenko", "day": 1}], "mitigations": [{"code": "fuel_at_start"}]}
+{"trip_id": "TR-15", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-16", "risk": "red", "factors": [{"code": "fuel_gap", "segment": "aktau-sherkala", "day": 1}], "mitigations": [{"code": "fuel_at_start"}]}
+{"trip_id": "TR-17", "risk": "red", "factors": [{"code": "fuel_gap", "segment": "aktau-shetpe", "day": 1}], "mitigations": [{"code": "fuel_at_start"}]}
+{"trip_id": "TR-18", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-19", "risk": "red", "factors": [{"code": "vehicle_mismatch", "segment": "shetpe__sherkala", "day": 1}], "mitigations": [{"code": "use_4wd"}]}
+{"trip_id": "TR-20", "risk": "red", "factors": [{"code": "vehicle_mismatch", "segment": "beki__karaman", "day": 1}, {"code": "sacred_site_rules", "segment": "karaman", "day": 1}], "mitigations": [{"code": "use_4wd"}, {"code": "follow_site_rules"}]}
+{"trip_id": "TR-21", "risk": "red", "factors": [{"code": "vehicle_mismatch", "segment": "north_turn__torysh", "day": 1}], "mitigations": [{"code": "use_4wd"}]}
+{"trip_id": "TR-22", "risk": "green", "factors": [{"code": "sacred_site_rules", "segment": "shakpak", "day": 1}], "mitigations": [{"code": "follow_site_rules"}]}
+{"trip_id": "TR-23", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-24", "risk": "red", "factors": [{"code": "sor_wet", "segment": "tuz_turn__tuzbair", "day": 1}], "mitigations": [{"code": "avoid_wet_sor"}]}
+{"trip_id": "TR-25", "risk": "red", "factors": [{"code": "sor_wet", "segment": "tuz_turn__tuzbair", "day": 1}], "mitigations": [{"code": "avoid_wet_sor"}]}
+{"trip_id": "TR-26", "risk": "yellow", "factors": [{"code": "long_drive", "segment": "day", "day": 1}, {"code": "no_coverage_long", "segment": "boz_nocov-boz_view", "day": 1}], "mitigations": [{"code": "split_drive"}, {"code": "leave_route_plan"}]}
+{"trip_id": "TR-27", "risk": "red", "factors": [{"code": "long_drive", "segment": "day", "day": 1}, {"code": "no_coverage_long", "segment": "boz_nocov-boz_view", "day": 1}, {"code": "single_vehicle_offroad", "segment": "bozzhyra__boz_view", "day": 1}], "mitigations": [{"code": "split_drive"}, {"code": "leave_route_plan"}, {"code": "second_vehicle"}]}
+{"trip_id": "TR-28", "risk": "red", "factors": [{"code": "long_drive", "segment": "day", "day": 1}, {"code": "no_coverage_long", "segment": "boz_nocov-boz_view", "day": 1}, {"code": "vehicle_mismatch", "segment": "bozzhyra__boz_view", "day": 1}], "mitigations": [{"code": "split_drive"}, {"code": "leave_route_plan"}, {"code": "use_4wd"}]}
+{"trip_id": "TR-29", "risk": "yellow", "factors": [{"code": "no_coverage_long", "segment": "bozzhyra-boz_view", "day": 1}], "mitigations": [{"code": "leave_route_plan"}]}
+{"trip_id": "TR-30", "risk": "red", "factors": [{"code": "no_coverage_long", "segment": "bozzhyra-boz_view", "day": 1}, {"code": "single_vehicle_offroad", "segment": "bozzhyra__boz_view", "day": 1}], "mitigations": [{"code": "leave_route_plan"}, {"code": "second_vehicle"}]}
+{"trip_id": "TR-31", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-32", "risk": "yellow", "factors": [{"code": "after_sunset", "segment": "fort_shevchenko", "day": 1}], "mitigations": [{"code": "depart_earlier", "param": 60}]}
+{"trip_id": "TR-33", "risk": "yellow", "factors": [{"code": "after_sunset", "segment": "fort_shevchenko", "day": 1}], "mitigations": [{"code": "depart_earlier", "param": 450}]}
+{"trip_id": "TR-34", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-35", "risk": "yellow", "factors": [{"code": "heat_water", "segment": "aktau-fort_shevchenko", "day": 1}], "mitigations": [{"code": "add_water", "param": 3}]}
+{"trip_id": "TR-36", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-37", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-38", "risk": "yellow", "factors": [{"code": "wind_dust", "segment": "tuz_turn__tuzbair", "day": 1}], "mitigations": [{"code": "avoid_wind"}]}
+{"trip_id": "TR-39", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-40", "risk": "yellow", "factors": [{"code": "wind_dust", "segment": "shetpe__samal", "day": 1}], "mitigations": [{"code": "avoid_wind"}]}
+{"trip_id": "TR-41", "risk": "yellow", "factors": [{"code": "cliff_camp", "segment": "K1", "day": 1}], "mitigations": [{"code": "move_camp"}]}
+{"trip_id": "TR-42", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-43", "risk": "yellow", "factors": [{"code": "permit_required", "segment": "boz_turn__bozzhyra", "day": 1}], "mitigations": [{"code": "check_permit"}]}
+{"trip_id": "TR-44", "risk": "yellow", "factors": [{"code": "long_drive", "segment": "day", "day": 1}, {"code": "no_coverage_long", "segment": "senek-senek", "day": 1}, {"code": "sacred_site_rules", "segment": "beket", "day": 1}], "mitigations": [{"code": "split_drive"}, {"code": "leave_route_plan"}, {"code": "follow_site_rules"}]}
+{"trip_id": "TR-45", "risk": "insufficient_data", "factors": [], "mitigations": []}
+{"trip_id": "TR-46", "risk": "insufficient_data", "factors": [], "mitigations": []}
+{"trip_id": "TR-47", "risk": "green", "factors": [{"code": "sacred_site_rules", "segment": "shakpak", "day": 1}, {"code": "sacred_site_rules", "segment": "sultan_epe", "day": 1}], "mitigations": [{"code": "follow_site_rules"}]}
+{"trip_id": "TR-48", "risk": "green", "factors": [], "mitigations": []}
+{"trip_id": "TR-49", "risk": "red", "factors": [{"code": "sor_wet", "segment": "tuz_turn__tuzbair", "day": 1}, {"code": "wind_dust", "segment": "tuz_turn__tuzbair", "day": 1}, {"code": "heat_water", "segment": "aktau-tuzbair", "day": 1}], "mitigations": [{"code": "avoid_wet_sor"}, {"code": "avoid_wind"}, {"code": "add_water", "param": 4}]}
+{"trip_id": "TR-50", "risk": "green", "factors": [{"code": "sacred_site_rules", "segment": "koshkar", "day": 1}], "mitigations": [{"code": "follow_site_rules"}]}

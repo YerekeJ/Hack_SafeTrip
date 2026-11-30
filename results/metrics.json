@@ -1,0 +1,42 @@
+{
+ "assess_sec_per_trip": 0.003,
+ "assess_val": {
+  "n": 15,
+  "macro_f1_levels": 1.0,
+  "micro_f1_factors": 1.0,
+  "micro_f1_mitigations": 1.0,
+  "recall_red": 1.0,
+  "fpr_red": 0.0,
+  "insufficient_data_ok": "1/1",
+  "level_errors": []
+ },
+ "assess_train": {
+  "n": 35,
+  "macro_f1_levels": 1.0,
+  "micro_f1_factors": 1.0,
+  "micro_f1_mitigations": 1.0,
+  "recall_red": 1.0,
+  "fpr_red": 0.0,
+  "insufficient_data_ok": "1/1",
+  "level_errors": []
+ },
+ "ask_sec_per_question": 0.013,
+ "ask_val": {
+  "en": 0.417,
+  "kk": 0.5,
+  "ru": 0.5,
+  "all": 0.472,
+  "n": 36,
+  "abstain_ok": 6,
+  "abstain_total": 6
+ },
+ "ask_val_baseline": {
+  "en": -0.75,
+  "kk": -0.583,
+  "ru": -0.5,
+  "all": -0.611,
+  "n": 36,
+  "abstain_ok": 0,
+  "abstain_total": 6
+ }
+}

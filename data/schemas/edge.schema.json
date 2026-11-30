@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Ребро графа (properties у LineString в geo/*.geojson)",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "from": {
+   "type": "string"
+  },
+  "to": {
+   "type": "string"
+  },
+  "length_km": {
+   "type": "number"
+  },
+  "surface": {
+   "enum": [
+    "asphalt",
+    "grader",
+    "dirt",
+    "offroad"
+   ]
+  },
+  "offroad": {
+   "type": "boolean"
+  },
+  "requires_4wd": {
+   "type": "boolean"
+  },
+  "no_coverage": {
+   "type": "boolean"
+  },
+  "sor": {
+   "type": "boolean"
+  },
+  "open_terrain": {
+   "type": "boolean"
+  },
+  "restricted": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "id",
+  "from",
+  "to",
+  "length_km",
+  "surface"
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Поездка (вход assess)",
+ "type": "object",
+ "properties": {
+  "trip_id": {
+   "type": "string"
+  },
+  "days": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "day": {
+      "type": "integer"
+     },
+     "nodes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 2
+     },
+     "start_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "stops": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "node": {
+         "type": "string"
+        },
+        "duration_min": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "night_windows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "node": {
+         "type": "string"
+        },
+        "sunset_at": {
+         "type": "string"
+        },
+        "next_sunrise_at": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "node",
+        "sunset_at",
+        "next_sunrise_at"
+       ]
+      }
+     }
+    },
+    "required": [
+     "day",
+     "nodes",
+     "start_at"
+    ]
+   }
+  },
+  "vehicle": {
+   "type": "object",
+   "properties": {
+    "drive": {
+     "type": "string",
+     "enum": [
+      "4WD",
+      "AWD",
+      "2WD",
+      "4x4"
+     ]
+    },
+    "full_range_km": {
+     "type": "number"
+    },
+    "fuel_fraction": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [
+    "drive",
+    "full_range_km",
+    "fuel_fraction"
+   ]
+  },
+  "vehicles": {
+   "type": "integer"
+  },
+  "people": {
+   "type": "integer"
+  },
+  "water_l": {
+   "type": "number"
+  },
+  "weather": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "temp_c": {
+       "type": "number"
+      },
+      "gust_m_s": {
+       "type": "number"
+      },
+      "rain_72h_mm": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "temp_c",
+      "gust_m_s",
+      "rain_72h_mm"
+     ]
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "day": {
+        "type": "integer"
+       },
+       "segment": {
+        "type": "string"
+       },
+       "edge": {
+        "type": "string"
+       },
+       "temp_c": {
+        "type": "number"
+       },
+       "gust_m_s": {
+        "type": "number"
+       },
+       "rain_72h_mm": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "fuel_stations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "sacred_points": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "permit_zones": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "node_types": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "camps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "node": {
+      "type": "string"
+     },
+     "day": {
+      "type": "integer"
+     },
+     "coordinates": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "cliff_distance_m": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ },
+ "required": [
+  "trip_id",
+  "days",
+  "vehicle",
+  "vehicles",
+  "people",
+  "water_l",
+  "weather"
+ ]
+}

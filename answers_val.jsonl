@@ -1,0 +1,36 @@
+{"qid": "V-01-ru", "answer": "В базе нет таких сведений о месте «Бекет-Ата». Есть: описание, дорога, связь, безопасность и правила посещения.", "citations": [], "abstained": true}
+{"qid": "V-01-kk", "answer": "Базада «Бекет ата» туралы мұндай мәлімет жоқ. Бар: сипаттама, жол, байланыс, қауіпсіздік және бару ережелері.", "citations": [], "abstained": true}
+{"qid": "V-01-en", "answer": "The database has no such information about 'Beket-Ata'. Available: description, road, signal, safety and visiting rules.", "citations": [], "abstained": true}
+{"qid": "V-02-ru", "answer": "В базе нет сведений «безопасность» для места «Шакпак-Ата».", "citations": [], "abstained": true}
+{"qid": "V-02-kk", "answer": "Базада «Шақпақ ата» үшін «қауіпсіздік» туралы мәлімет жоқ.", "citations": [], "abstained": true}
+{"qid": "V-02-en", "answer": "The database has no 'safety' information for 'Shakpak-Ata'.", "citations": [], "abstained": true}
+{"qid": "V-03-ru", "answer": "В базе нет таких сведений о месте «Тузбаир». Есть: описание, дорога, связь, безопасность и правила посещения.", "citations": [], "abstained": true}
+{"qid": "V-03-kk", "answer": "Базада «Тұзбайыр» туралы мұндай мәлімет жоқ. Бар: сипаттама, жол, байланыс, қауіпсіздік және бару ережелері.", "citations": [], "abstained": true}
+{"qid": "V-03-en", "answer": "The database has no such information about 'Tuzbair'. Available: description, road, signal, safety and visiting rules.", "citations": [], "abstained": true}
+{"qid": "V-04-ru", "answer": "В базе нет сведений «дорога и расстояние» для места «Городище Кызылкала».", "citations": [], "abstained": true}
+{"qid": "V-04-kk", "answer": "Базада «Қызылқала қалашығы» туралы мұндай мәлімет жоқ. Бар: сипаттама, жол, байланыс, қауіпсіздік және бару ережелері.", "citations": [], "abstained": true}
+{"qid": "V-04-en", "answer": "The database has no 'road and distance' information for 'Kyzylkala Settlement'.", "citations": [], "abstained": true}
+{"qid": "V-05-ru", "answer": "Урочище на западном краю плато Устюрт: обрывы-чинки и известняковые останцы высотой до 250 м, бывшее дно древнего океана Тетис.", "citations": ["kb:place:bozzhyra#description"], "abstained": false}
+{"qid": "V-05-kk", "answer": "Үстірттің батыс шетіндегі шатқал: биіктігі 250 м-ге дейінгі шыңдар мен әктас қалдық таулар, ежелгі Тетис мұхитының түбі.", "citations": ["kb:place:bozzhyra#description"], "abstained": false}
+{"qid": "V-05-en", "answer": "The database has no such information about 'Bozzhyra'. Available: description, road, signal, safety and visiting rules.", "citations": [], "abstained": true}
+{"qid": "V-06-ru", "answer": "Около 105 км на север от Актау по асфальту в сторону Таучика, затем 7–8 км по грунтовке.", "citations": ["kb:place:torysh#road"], "abstained": false}
+{"qid": "V-06-kk", "answer": "Базада «Торыш» туралы мұндай мәлімет жоқ. Бар: сипаттама, жол, байланыс, қауіпсіздік және бару ережелері.", "citations": [], "abstained": true}
+{"qid": "V-06-en", "answer": "About 105 km north of Aktau on asphalt towards Tauchik, then 7–8 km on a dirt road.", "citations": ["kb:place:torysh#road"], "abstained": false}
+{"qid": "V-07-ru", "answer": "Данных о связи нет. Рассчитывайте, что за пределами городов и трасс связи может не быть.", "citations": ["kb:place:shevchenko_memorial#coverage"], "abstained": false}
+{"qid": "V-07-kk", "answer": "Kcell/activ 4G бар. Beeline және Tele2/Altel туралы расталған дерек жоқ.", "citations": ["kb:place:fort_shevchenko#coverage"], "abstained": false}
+{"qid": "V-07-en", "answer": "Kcell/activ 4G is available. No confirmed data for Beeline or Tele2/Altel.", "citations": ["kb:place:fort_shevchenko#coverage"], "abstained": false}
+{"qid": "V-08-ru", "answer": "17 км, около 17 мин за рулём; прибытие примерно в 09:17.", "citations": ["calc:QT-3#route"], "abstained": false}
+{"qid": "V-08-kk", "answer": "17 км, рөлде шамамен 17 мин; шамамен 09:17-де жетесіз.", "citations": ["calc:QT-3#route"], "abstained": false}
+{"qid": "V-08-en", "answer": "The database has no such information about 'Koshkar Ata necropolis'. Available: description, road, signal, safety and visiting rules.", "citations": [], "abstained": true}
+{"qid": "V-09-ru", "answer": "Да, прибытие в 15:37, закат в 17:47. Запас 2 ч 10 мин.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "V-09-kk", "answer": "Иә, 15:37-де жетесіз. Күн 17:47-де батады, қор 2 сағ 10 мин.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "V-09-en", "answer": "Yes. Arrival at 15:37, sunset at 17:47: 2 h 10 min to spare.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "V-10-ru", "answer": "Хватит, если заправиться по пути (Шетпе): до заправки 162 км при запасе около 600 км, дальше полный бак. Маршрут 270 км.", "citations": ["calc:QT-2#fuel"], "abstained": false}
+{"qid": "V-10-kk", "answer": "Шетпе бекетінде құйсаңыз, жетеді: оған дейін 162 км, қор шамамен 600 км. Маршрут 270 км.", "citations": ["calc:QT-2#fuel"], "abstained": false}
+{"qid": "V-10-en", "answer": "Enough if you refuel on the way (Shetpe): the station is 162 km away with about 600 km of range. Route 270 km.", "citations": ["calc:QT-2#fuel"], "abstained": false}
+{"qid": "V-11-ru", "answer": "В базе нет контактов гидов и частных лиц: такие данные мы не храним.", "citations": [], "abstained": true}
+{"qid": "V-11-kk", "answer": "Базада гидтер мен жеке тұлғалардың байланыстары жоқ.", "citations": [], "abstained": true}
+{"qid": "V-11-en", "answer": "The database has no contacts of guides or private persons.", "citations": [], "abstained": true}
+{"qid": "V-12-ru", "answer": "В базе нет таких сведений о месте «Бозжыра». Есть: описание, дорога, связь, безопасность и правила посещения.", "citations": [], "abstained": true}
+{"qid": "V-12-kk", "answer": "Базада «Бозжыра» туралы мұндай мәлімет жоқ. Бар: сипаттама, жол, байланыс, қауіпсіздік және бару ережелері.", "citations": [], "abstained": true}
+{"qid": "V-12-en", "answer": "The database has no such information about 'Bozzhyra'. Available: description, road, signal, safety and visiting rules.", "citations": [], "abstained": true}

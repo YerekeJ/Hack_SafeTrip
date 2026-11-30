@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Вопрос (вход ask)",
+ "type": "object",
+ "properties": {
+  "qid": {
+   "type": "string"
+  },
+  "lang": {
+   "enum": [
+    "ru",
+    "kk",
+    "en"
+   ]
+  },
+  "question": {
+   "type": "string"
+  },
+  "context": {
+   "type": "object",
+   "properties": {
+    "trip_id": {
+     "type": "string"
+    },
+    "node": {
+     "type": "string"
+    },
+    "target": {
+     "type": "string"
+    },
+    "now": {
+     "type": "string"
+    },
+    "fuel_fraction": {
+     "type": "number"
+    }
+   }
+  }
+ },
+ "required": [
+  "qid",
+  "lang",
+  "question"
+ ]
+}
