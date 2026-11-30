@@ -1,5 +1,5 @@
 {
- "assess_sec_per_trip": 0.003,
+ "assess_sec_per_trip": 0.004,
  "assess_val": {
   "n": 15,
   "macro_f1_levels": 1.0,
@@ -20,7 +20,7 @@
   "insufficient_data_ok": "1/1",
   "level_errors": []
  },
- "ask_sec_per_question": 0.013,
+ "ask_sec_per_question": 0.015,
  "ask_val": {
   "en": 0.417,
   "kk": 0.5,

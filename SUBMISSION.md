@@ -3,7 +3,7 @@
 - Репозиторий: https://github.com/YerekeJ/Hack_SafeTrip
 - Финальный коммит: см. ниже, обновляется при сдаче (`git rev-parse HEAD`)
 - Офлайн-пакет: https://github.com/YerekeJ/Hack_SafeTrip/releases/tag/v1.0-submission → `safetrip-offline.tar.gz`
-- SHA-256 пакета: `cd10c35a572c4239acd5e4f6714a61766fdffc71a407c57cda9ce9b7b83ca2de`
+- SHA-256 пакета: `2ce8f00def6b3ae39c97debfc80edd2b7bfe8723c6b70fdc443205554ad43eb6`
 - Проверка: `sha256sum safetrip-offline.tar.gz` (Windows: `certutil -hashfile safetrip-offline.tar.gz SHA256`)
 - Пересобрать пакет: `make package`
 

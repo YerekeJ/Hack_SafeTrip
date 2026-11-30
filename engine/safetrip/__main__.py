@@ -7,7 +7,10 @@ import sys
 from .assess import assess_trip
 from .graph import Graph
 
-DEFAULT_GRAPH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "geo", "roads.geojson")
+_GEO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "geo")
+# граф по умолчанию: roads.geojson (OSM), иначе учебный граф Мангистау
+DEFAULT_GRAPH = next((os.path.join(_GEO, f) for f in ("roads.geojson", "demo_mangystau.geojson")
+                      if os.path.exists(os.path.join(_GEO, f))), os.path.join(_GEO, "roads.geojson"))
 
 
 def main(argv=None):
@@ -28,7 +31,9 @@ def main(argv=None):
     graph = Graph.load(args.graph)
     if args.cmd == "ask":
         from .ask import answer_one, baseline_one, load_kb, load_trips
-        kb, trips = load_kb(), load_trips(args.trips)
+        kb = load_kb()
+        near = (os.path.dirname(os.path.abspath(args.questions)), os.path.dirname(os.path.abspath(args.out)))
+        trips = load_trips(args.trips, [d for d in near if not d.startswith('/dev')])
         with open(args.questions, encoding="utf-8") as fin, open(args.out, "w", encoding="utf-8") as fout:
             for n, line in enumerate(fin, 1):
                 if not line.strip():
@@ -64,7 +69,8 @@ def main(argv=None):
                        "segments": [], "factors": [], "mitigations": []}
                 print(f"line {n}: {e}", file=sys.stderr)
             fout.write(json.dumps(res, ensure_ascii=False) + "\n")
-    cache_trips(trips_in)
+    out_dir = os.path.dirname(os.path.abspath(args.out))
+    cache_trips(trips_in, None if out_dir.startswith('/dev') else out_dir)
     return 0
 
 

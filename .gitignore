@@ -2,3 +2,4 @@ node_modules/
 dist/
 .env
 .safetrip_cache/
+**/.safetrip_trips.jsonl

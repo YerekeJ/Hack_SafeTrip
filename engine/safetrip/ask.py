@@ -51,9 +51,13 @@ def load_kb(path=KB_PATH):
         return [json.loads(l) for l in f if l.strip()]
 
 
-def load_trips(extra=None):
+def load_trips(extra=None, near=()):
+    """Поездки для вопросов с trip_id: data/trips, кэш assess, файлы рядом с вопросами и с результатами (--out)."""
     trips = {}
     paths = sorted(glob.glob(os.path.join(ROOT, "data", "trips", "*.jsonl"))) + [os.path.join(CACHE, "trips.jsonl")]
+    for d in near:
+        if d and os.path.isdir(d):
+            paths += sorted(glob.glob(os.path.join(d, "*.jsonl"))) + [os.path.join(d, ".safetrip_trips.jsonl")]
     if extra:
         paths.append(extra)
     for p in paths:
@@ -63,21 +67,23 @@ def load_trips(extra=None):
                     if l.strip():
                         try:
                             t = json.loads(l)
-                            trips[t["trip_id"]] = t
-                        except (json.JSONDecodeError, KeyError):
+                            if isinstance(t, dict) and "trip_id" in t and "days" in t:
+                                trips[t["trip_id"]] = t
+                        except (json.JSONDecodeError, KeyError, TypeError):
                             pass
     return trips
 
 
-def cache_trips(trips):
-    """assess кладёт поездки в кэш, чтобы ask находил их по trip_id из контекста вопроса."""
-    try:
-        os.makedirs(CACHE, exist_ok=True)
-        with open(os.path.join(CACHE, "trips.jsonl"), "w", encoding="utf-8") as f:
-            for t in trips:
-                f.write(json.dumps(t, ensure_ascii=False) + "\n")
-    except OSError:
-        pass
+def cache_trips(trips, out_dir=None):
+    """assess сохраняет поездки в кэш и рядом с результатом, чтобы ask нашёл их по trip_id и в другом запуске."""
+    for path in [os.path.join(CACHE, "trips.jsonl")] + ([os.path.join(out_dir, ".safetrip_trips.jsonl")] if out_dir else []):
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                for t in trips:
+                    f.write(json.dumps(t, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
 
 
 # ---------- поиск места ----------
@@ -218,6 +224,8 @@ def hm(t):
 def dur(m, lang):
     h, mm = divmod(int(round(m)), 60)
     u = {"ru": ("ч", "мин"), "kk": ("сағ", "мин"), "en": ("h", "min")}[lang]
+    if h and not mm:
+        return f"{h} {u[0]}"
     return f"{h} {u[0]} {mm} {u[1]}" if h else f"{mm} {u[1]}"
 
 
