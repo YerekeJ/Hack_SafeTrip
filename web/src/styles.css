@@ -274,3 +274,4 @@ h1{font-size:20px;letter-spacing:-.01em}
 .ask-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 0 6px;background:linear-gradient(#f3f6f700,#f3f6f7 30%)}
 .ask-bar input{flex:1;min-width:0;min-height:50px;padding:0 16px;font:inherit;border:1px solid #c5d3da;border-radius:25px;background:#fff}
 .ask-bar .primary{margin:0;padding:0 18px;border-radius:25px;flex:none}
+.ask-bar .primary{width:auto}

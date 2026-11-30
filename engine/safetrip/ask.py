@@ -385,7 +385,21 @@ def answer_one(q, kb, trips, graph):
     if "price" in unsup and "fee" not in it:
         return ans(L["price"][lang], [], True)
     # 2) вопросы о поездке: числа только из расчёта
-    if (ctx.get("trip_id") or ctx.get("target")) and graph is not None:
+    # если назван другой объект, чем цель поездки, отвечаем про него из базы, а не расчётом поездки
+    trip_nodes = set()
+    tr = trips.get(ctx.get("trip_id")) if ctx.get("trip_id") else None
+    if tr:
+        for d in tr.get("days", []):
+            ns = [str(n) for n in d.get("nodes", [])]
+            trip_nodes |= set(ns)
+            if graph is not None:  # и все узлы, через которые проходит маршрут
+                for a, b in zip(ns, ns[1:]):
+                    for e in graph.shortest(a, b) or []:
+                        trip_nodes |= {e.frm, e.to}
+    if ctx.get("target"):
+        trip_nodes.add(ctx["target"])
+    other_place = places and not any(p.get("node") in trip_nodes for p in places[:1])
+    if (ctx.get("trip_id") or ctx.get("target")) and graph is not None and not other_place:
         calc_it = [k for k in it if k in ("sunset", "fuel", "coverage", "vehicle", "when", "route", "distance")]
         if calc_it:
             r = calc_answer(text, lang, calc_it, ctx, trips, graph, kb)
