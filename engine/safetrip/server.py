@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from .assess import assess_trip
 from .graph import Graph
 from .mitigations import load as load_mitigations
+from .ask import answer_one, load_kb, load_trips
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 STATIC = os.environ.get("SAFETRIP_STATIC", os.path.join(ROOT, "web", "dist"))
@@ -14,6 +15,7 @@ GRAPH_PATH = os.environ.get("SAFETRIP_GRAPH") or next(
                 os.path.join(ROOT, "data", "geo", "demo_mangystau.geojson"),
                 os.path.join(ROOT, "data", "geo", "sample_t001.geojson")) if os.path.exists(p))
 GRAPH = Graph.load(GRAPH_PATH)
+KB = load_kb()
 with open(GRAPH_PATH, encoding="utf-8") as _f:
     _meta = json.load(_f)
 GRAPH_UPDATED = _meta.get("updated")
@@ -65,6 +67,18 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if self.path == "/api/ask":
+            try:
+                n = int(self.headers.get("Content-Length", 0))
+                body = json.loads(self.rfile.read(n) or b"{}")
+                trips = load_trips()
+                if isinstance(body.get("trip"), dict) and body["trip"].get("trip_id"):
+                    trips[body["trip"]["trip_id"]] = body["trip"]
+                q = {"qid": body.get("qid", "ui"), "lang": body.get("lang", "ru"), "question": body.get("question", ""),
+                     "context": body.get("context") or {}}
+                return self._json(200, answer_one(q, KB, trips, GRAPH))
+            except Exception as e:
+                return self._json(400, {"error": str(e)})
         if self.path != "/api/assess":
             return self._json(404, {"error": "not found"})
         try:

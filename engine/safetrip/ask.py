@@ -297,9 +297,9 @@ def calc_answer(q, lang, it, ctx, trips, graph, kb):
                         first = (graph.edges[eid].to, run)
             if first:
                 nm0 = graph.nodes.get(first[0], {}).get("name", {}).get(lang, first[0])
-                a = {"ru": f"Хватит, если заправиться в {nm0}: до него {round(first[1])} км при запасе около {round(avail)} км, дальше полный бак. Маршрут {round(km)} км.",
+                a = {"ru": f"Хватит, если заправиться по пути ({nm0}): до заправки {round(first[1])} км при запасе около {round(avail)} км, дальше полный бак. Маршрут {round(km)} км.",
                      "kk": f"{nm0} бекетінде құйсаңыз, жетеді: оған дейін {round(first[1])} км, қор шамамен {round(avail)} км. Маршрут {round(km)} км.",
-                     "en": f"Enough if you refuel in {nm0}: it is {round(first[1])} km away with about {round(avail)} km of range. Route {round(km)} km."}[lang]
+                     "en": f"Enough if you refuel on the way ({nm0}): the station is {round(first[1])} km away with about {round(avail)} km of range. Route {round(km)} km."}[lang]
                 return ans(a, [f"calc:{tid}#fuel"])
             names = ", ".join(graph.nodes.get(s, {}).get("name", {}).get(lang, s) for s in st if any(s in ed for sg in segs for ed in sg.get("edges", [])))
             a = {"ru": f"Хватит по расчёту{': заправка по пути — ' + names if names else ''}. Маршрут {round(km)} км.",

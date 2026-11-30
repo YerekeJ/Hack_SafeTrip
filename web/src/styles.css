@@ -255,3 +255,22 @@ h1{font-size:20px;letter-spacing:-.01em}
 .cov{align-self:flex-start;margin-top:6px;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:800}
 .cov.none{background:#fbe4e2;color:#9f2019} .cov.partial{background:#fff1d6;color:#8a5a00} .cov.good{background:#e3f2ea;color:#1e6b45}
 .fact.coverage{border-left-color:#4f7f94}
+
+/* Помощник */
+.chat{display:flex;flex-direction:column;gap:10px}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:200px}
+.sugg{display:flex;flex-direction:column;gap:8px}
+.sugg button{margin:0;min-height:48px;padding:8px 14px;border-radius:16px;border:1px solid #c5d3da;background:#fff;text-align:left;font-size:15px}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.45}
+.msg p{margin:0}
+.msg.me{align-self:flex-end;background:#0f3d5c;color:#fff;border-bottom-right-radius:6px}
+.msg.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.msg.abst{border:2px dashed #c5d3da} .msg.err{background:#fff3e0}
+.tag{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:10px;background:#eef2f4;font-size:12px;font-weight:800;color:#5c6f7a}
+.cits{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.cit{margin:0;min-height:34px;padding:4px 12px;border-radius:17px;border:1px solid #9fc0cf;background:#eef6f9;color:#0f3d5c;font-size:13px;font-weight:700;text-align:left}
+.src-card{margin-top:6px;padding:10px 12px;border-left:3px solid #0f6a8f;background:#f3f6f7;border-radius:0 10px 10px 0;font-size:14px}
+.src-card p{margin:0 0 6px} .src-card a{color:#0f6a8f;word-break:break-word} .src-card .secondary{min-height:40px;width:100%}
+.ask-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 0 6px;background:linear-gradient(#f3f6f700,#f3f6f7 30%)}
+.ask-bar input{flex:1;min-width:0;min-height:50px;padding:0 16px;font:inherit;border:1px solid #c5d3da;border-radius:25px;background:#fff}
+.ask-bar .primary{margin:0;padding:0 18px;border-radius:25px;flex:none}

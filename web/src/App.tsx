@@ -3,6 +3,7 @@ import { deleteTrip, fetchMitigations, fetchNodes, loadProfile, loadTrips, saveT
 import MapScreen from './MapScreen';
 import Profile from './Profile';
 import CreateTrip from './CreateTrip';
+import Assistant from './Assistant';
 import Home from './Home';
 import PlanBanner from './PlanBanner';
 import { loadPlan, type ActivePlan } from './plan';
@@ -79,7 +80,8 @@ export default function App() {
       {page === 'sos' && <SOS lang={lang} trip={current ?? trips[0]} nodes={nodes} profile={profile} />}
       {page === 'map' && <MapScreen lang={lang} trip={current ?? trips[0]} create={create} />}
       {page === 'profile' && <Profile lang={lang} setLang={setLang} profile={profile} setProfile={setProfile} onCleared={() => { setTrips([]); setCurrent(null); setProfile(loadProfile()); }} />}
-      {!['home', 'risk', 'create', 'trips', 'sos', 'map', 'profile'].includes(page) && (
+      {page === 'assistant' && <Assistant lang={lang} trips={trips} current={current} places={places} openTrip={openTrip} />}
+      {!['home', 'risk', 'create', 'trips', 'sos', 'map', 'profile', 'assistant'].includes(page) && (
         <section className="card">
           <p>{t.soon}</p>
           <button onClick={() => setPage('home')}>← {t.back}</button>
