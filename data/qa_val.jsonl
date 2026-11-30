@@ -1,30 +1,36 @@
-{"qid": "Q-03-ru", "lang": "ru", "question": "до скольки открыт шакпак ата", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
-{"qid": "Q-03-kk", "lang": "kk", "question": "Шақпақ ата нешеге дейін ашық?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
-{"qid": "Q-03-en", "lang": "en", "question": "shakpak ata opening hours?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
-{"qid": "Q-06-ru", "lang": "ru", "question": "куда сначала ехать шопан ата или бекет ата?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
-{"qid": "Q-06-kk", "lang": "kk", "question": "алдымен қайда барамыз, Шопан атаға ма әлде Бекет атаға ма?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
-{"qid": "Q-06-en", "lang": "en", "question": "which first, shopan ata or beket ata?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
-{"qid": "Q-09-ru", "lang": "ru", "question": "въезд в бозжыру платный?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "safety"}
-{"qid": "Q-09-kk", "lang": "kk", "question": "бозжыраға кіру ақылы ма", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "safety"}
-{"qid": "Q-09-en", "lang": "en", "question": "is entry to Bozzhyra paid?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "safety"}
-{"qid": "Q-12-ru", "lang": "ru", "question": "в долину шаров нужен джип?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "safety"}
-{"qid": "Q-12-kk", "lang": "kk", "question": "Торышқа джип керек пе?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "safety"}
-{"qid": "Q-12-en", "lang": "en", "question": "do i need a 4x4 for the valley of balls (torysh)", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "safety"}
-{"qid": "Q-15-ru", "lang": "ru", "question": "сколько ехать от актау до бекет аты", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
-{"qid": "Q-15-kk", "lang": "kk", "question": "Ақтаудан Бекет атаға дейін қанша жол?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
-{"qid": "Q-15-en", "lang": "en", "question": "how far is beket ata from aktau", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
-{"qid": "Q-18-ru", "lang": "ru", "question": "кызылкала это что?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
-{"qid": "Q-18-kk", "lang": "kk", "question": "Қызылқала деген не?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
-{"qid": "Q-18-en", "lang": "en", "question": "what is kyzylkala", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
-{"qid": "Q-21-ru", "lang": "ru", "question": "успею до заката в тузбаир если выеду в 13:00?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-2"}, "type": "calc"}
-{"qid": "Q-21-kk", "lang": "kk", "question": "13:00-де шықсам, Тұзбайырға күн батпай жетемін бе?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-2"}, "type": "calc"}
-{"qid": "Q-21-en", "lang": "en", "question": "will I reach tuzbair before sunset if I leave at 13:00?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-2"}, "type": "calc"}
-{"qid": "Q-24-ru", "lang": "ru", "question": "доеду на обычной машине до смотровых бозжыры?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-4"}, "type": "calc"}
-{"qid": "Q-24-kk", "lang": "kk", "question": "қарапайым көлікпен Бозжыраның қарау алаңдарына жетемін бе?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-4"}, "type": "calc"}
-{"qid": "Q-24-en", "lang": "en", "question": "can I reach the bozzhyra viewpoints in a 2wd car", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-4"}, "type": "calc"}
-{"qid": "Q-27-ru", "lang": "ru", "question": "работает сейчас заправка в шетпе?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
-{"qid": "Q-27-kk", "lang": "kk", "question": "Шетпедегі жанармай бекеті қазір жұмыс істей ме?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
-{"qid": "Q-27-en", "lang": "en", "question": "is the gas station in shetpe open right now", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
-{"qid": "Q-30-ru", "lang": "ru", "question": "сколько стоит гостиница в жанаозене", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
-{"qid": "Q-30-kk", "lang": "kk", "question": "Жаңаөзендегі қонақүй қанша тұрады", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
-{"qid": "Q-30-en", "lang": "en", "question": "how much is a hotel in zhanaozen", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
+{"qid": "V-01-ru", "lang": "ru", "question": "можно ли мужчинам заходить во все комнаты бекет аты", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
+{"qid": "V-01-kk", "lang": "kk", "question": "Бекет атаның барлық бөлмесіне ер адамдар кіре ала ма?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
+{"qid": "V-01-en", "lang": "en", "question": "can men enter every room at beket-ata", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
+{"qid": "V-02-ru", "lang": "ru", "question": "вход в шакпак ату платный?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
+{"qid": "V-02-kk", "lang": "kk", "question": "Шақпақ атаға кіру ақылы ма?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
+{"qid": "V-02-en", "lang": "en", "question": "is there an entrance fee at shakpak ata", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "rules"}
+{"qid": "V-03-ru", "lang": "ru", "question": "тузбаир какого размера", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-03-kk", "lang": "kk", "question": "Тұзбайыр сорының көлемі қандай?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-03-en", "lang": "en", "question": "how big is the tuzbair salt flat", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-04-ru", "lang": "ru", "question": "кызылкала далеко от шетпе?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-04-kk", "lang": "kk", "question": "Қызылқала Шетпеден алыс па?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-04-en", "lang": "en", "question": "how far is kyzylkala from shetpe", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-05-ru", "lang": "ru", "question": "какой высоты скалы в бозжире", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-05-kk", "lang": "kk", "question": "Бозжырадағы жартастардың биіктігі қандай?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-05-en", "lang": "en", "question": "how high are the cliffs at bozzhyra", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-06-ru", "lang": "ru", "question": "как доехать до долины шаров торыш", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-06-kk", "lang": "kk", "question": "Торышқа қалай жетеміз?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-06-en", "lang": "en", "question": "how do i get to torysh valley of balls", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "fact"}
+{"qid": "V-07-ru", "lang": "ru", "question": "есть ли интернет в форте шевченко", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "coverage"}
+{"qid": "V-07-kk", "lang": "kk", "question": "Форт-Шевченкода интернет бар ма?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "coverage"}
+{"qid": "V-07-en", "lang": "en", "question": "is there mobile internet in fort shevchenko", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "coverage"}
+{"qid": "V-08-ru", "lang": "ru", "question": "сколько ехать до кошкар аты", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-3"}, "type": "calc"}
+{"qid": "V-08-kk", "lang": "kk", "question": "Қошқар атаға дейін қанша жол?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-3"}, "type": "calc"}
+{"qid": "V-08-en", "lang": "en", "question": "how long is the drive to koshkar ata", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-3"}, "type": "calc"}
+{"qid": "V-09-ru", "lang": "ru", "question": "успею до заката в бекет ату?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-1"}, "type": "calc"}
+{"qid": "V-09-kk", "lang": "kk", "question": "Бекет атаға күн батпай жетемін бе?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-1"}, "type": "calc"}
+{"qid": "V-09-en", "lang": "en", "question": "will i make it to beket ata before sunset", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-1"}, "type": "calc"}
+{"qid": "V-10-ru", "lang": "ru", "question": "хватит топлива до тузбаира?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-2"}, "type": "calc"}
+{"qid": "V-10-kk", "lang": "kk", "question": "Тұзбайырға жанармай жете ме?", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-2"}, "type": "calc"}
+{"qid": "V-10-en", "lang": "en", "question": "do i have enough fuel for tuzbair", "context": {"now": "2026-12-05T08:00:00+05:00", "trip_id": "QT-2"}, "type": "calc"}
+{"qid": "V-11-ru", "lang": "ru", "question": "какой номер телефона у музея шевченко", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
+{"qid": "V-11-kk", "lang": "kk", "question": "Шевченко мұражайының телефоны қандай?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
+{"qid": "V-11-en", "lang": "en", "question": "what is the phone number of the shevchenko museum", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
+{"qid": "V-12-ru", "lang": "ru", "question": "есть ли кафе возле бозжыры", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
+{"qid": "V-12-kk", "lang": "kk", "question": "Бозжыраның жанында кафе бар ма?", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}
+{"qid": "V-12-en", "lang": "en", "question": "is there a cafe near bozzhyra", "context": {"now": "2026-12-05T08:00:00+05:00"}, "type": "abstain"}

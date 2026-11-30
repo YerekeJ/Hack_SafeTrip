@@ -58,9 +58,9 @@
 {"qid": "Q-20-ru", "answer": "290 км, около 5 ч 38 мин за рулём; прибытие примерно в 15:37.", "citations": ["calc:QT-1#route"], "abstained": false}
 {"qid": "Q-20-kk", "answer": "290 км, рөлде шамамен 5 сағ 38 мин; шамамен 15:37-де жетесіз.", "citations": ["calc:QT-1#route"], "abstained": false}
 {"qid": "Q-20-en", "answer": "290 km, about 5 h 38 min of driving; arrival around 15:37.", "citations": ["calc:QT-1#route"], "abstained": false}
-{"qid": "Q-21-ru", "answer": "Нет: прибытие около 18:10, а закат там в 17:49. Кроме того, за 3 дня выпало 8 мм осадков: на сор не заезжайте.", "citations": ["calc:QT-2#arrival", "calc:QT-2#sun", "calc:QT-2#sor"], "abstained": false}
-{"qid": "Q-21-kk", "answer": "Жоқ: шамамен 18:10-да жетесіз, ал күн 17:49-да батады. Сонымен қатар 3 күнде 8 мм жауын жауды: сорға кірмеңіз.", "citations": ["calc:QT-2#arrival", "calc:QT-2#sun", "calc:QT-2#sor"], "abstained": false}
-{"qid": "Q-21-en", "answer": "No: arrival around 18:10, sunset there is 17:49. Also 8 mm of rain fell in 3 days: do not drive onto the salt flat.", "citations": ["calc:QT-2#arrival", "calc:QT-2#sun", "calc:QT-2#sor"], "abstained": false}
+{"qid": "Q-21-ru", "answer": "Нет: прибытие около 18:10, а закат там в 17:49. Кроме того, за 3 дня выпало 8 мм осадков: на сор не заезжайте.", "citations": ["calc:QT-2#route", "calc:QT-2#sor"], "abstained": false}
+{"qid": "Q-21-kk", "answer": "Жоқ: шамамен 18:10-да жетесіз, ал күн 17:49-да батады. Сонымен қатар 3 күнде 8 мм жауын жауды: сорға кірмеңіз.", "citations": ["calc:QT-2#route", "calc:QT-2#sor"], "abstained": false}
+{"qid": "Q-21-en", "answer": "No: arrival around 18:10, sunset there is 17:49. Also 8 mm of rain fell in 3 days: do not drive onto the salt flat.", "citations": ["calc:QT-2#route", "calc:QT-2#sor"], "abstained": false}
 {"qid": "Q-22-ru", "answer": "Да, если заправиться в Жанаозене: до него 150 км при запасе около 300 км, дальше полный бак. Без заправки запас около 300 км почти равен пути в 290 км: этого мало.", "citations": ["calc:QT-1#fuel"], "abstained": false}
 {"qid": "Q-22-kk", "answer": "Иә, Жаңаөзенде жанармай құйсаңыз: оған дейін 150 км, қор шамамен 300 км. Жолда құймасаңыз, 300 км қор 290 км жолға әрең жетеді: бұл аз.", "citations": ["calc:QT-1#fuel"], "abstained": false}
 {"qid": "Q-22-en", "answer": "Yes, if you refuel in Zhanaozen: it is 150 km away with about 300 km of range. Without refuelling, about 300 km of range for a 290 km drive is too little.", "citations": ["calc:QT-1#fuel"], "abstained": false}
@@ -70,9 +70,9 @@
 {"qid": "Q-24-ru", "answer": "Нет: участок к смотровым только для полного привода. Кроме того, 8 ч 35 мин за рулём за день и около 125 км без связи.", "citations": ["calc:QT-4#vehicle", "calc:QT-4#long_drive", "calc:QT-4#coverage"], "abstained": false}
 {"qid": "Q-24-kk", "answer": "Жоқ: қарау алаңдарына баратын бөлікке тек толық жетек керек. Сонымен бірге күніне 8 сағ 35 мин рөлде және 125 км-дей байланыссыз.", "citations": ["calc:QT-4#vehicle", "calc:QT-4#long_drive", "calc:QT-4#coverage"], "abstained": false}
 {"qid": "Q-24-en", "answer": "No: the stretch to the viewpoints needs 4WD. There are also 8 h 35 min of driving in a day and about 125 km without signal.", "citations": ["calc:QT-4#vehicle", "calc:QT-4#long_drive", "calc:QT-4#coverage"], "abstained": false}
-{"qid": "Q-25-ru", "answer": "Около 18:18. Это после заката (17:53), так что последний участок поедете в темноте.", "citations": ["calc:QT-5#route", "calc:QT-5#sun"], "abstained": false}
-{"qid": "Q-25-kk", "answer": "Шамамен 18:18-де. Бұл күн батқаннан кейін (17:53), соңғы бөлікті қараңғыда жүресіз.", "citations": ["calc:QT-5#route", "calc:QT-5#sun"], "abstained": false}
-{"qid": "Q-25-en", "answer": "Around 18:18. That is after sunset (17:53), so the last stretch will be in the dark.", "citations": ["calc:QT-5#route", "calc:QT-5#sun"], "abstained": false}
+{"qid": "Q-25-ru", "answer": "Около 18:18. Это после заката (17:53), так что последний участок поедете в темноте.", "citations": ["calc:QT-5#route"], "abstained": false}
+{"qid": "Q-25-kk", "answer": "Шамамен 18:18-де. Бұл күн батқаннан кейін (17:53), соңғы бөлікті қараңғыда жүресіз.", "citations": ["calc:QT-5#route"], "abstained": false}
+{"qid": "Q-25-en", "answer": "Around 18:18. That is after sunset (17:53), so the last stretch will be in the dark.", "citations": ["calc:QT-5#route"], "abstained": false}
 {"qid": "Q-26-ru", "answer": "В офлайн-базе нет контактов гидов, поэтому номер подсказать не могу.", "citations": [], "abstained": true}
 {"qid": "Q-26-kk", "answer": "Офлайн базада гидтердің байланыстары жоқ, нөмірді айта алмаймын.", "citations": [], "abstained": true}
 {"qid": "Q-26-en", "answer": "The offline database has no guide contacts, so I cannot give a number.", "citations": [], "abstained": true}
@@ -88,3 +88,39 @@
 {"qid": "Q-30-ru", "answer": "В базе нет данных о гостиницах и ценах.", "citations": [], "abstained": true}
 {"qid": "Q-30-kk", "answer": "Базада қонақүйлер мен бағалар туралы дерек жоқ.", "citations": [], "abstained": true}
 {"qid": "Q-30-en", "answer": "The database has no data on hotels or prices.", "citations": [], "abstained": true}
+{"qid": "V-01-ru", "answer": "Нет: в комнату, где похоронена сестра святого, входят только женщины.", "citations": ["kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "V-01-kk", "answer": "Жоқ: әулиенің қарындасы жерленген бөлмеге тек әйелдер кіреді.", "citations": ["kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "V-01-en", "answer": "No: only women enter the room where the saint's sister is buried.", "citations": ["kb:place:beket_ata#rules"], "abstained": false}
+{"qid": "V-02-ru", "answer": "Нет, вход бесплатный.", "citations": ["kb:place:shakpak_ata#rules"], "abstained": false}
+{"qid": "V-02-kk", "answer": "Жоқ, кіру тегін.", "citations": ["kb:place:shakpak_ata#rules"], "abstained": false}
+{"qid": "V-02-en", "answer": "No, entry is free.", "citations": ["kb:place:shakpak_ata#rules"], "abstained": false}
+{"qid": "V-03-ru", "answer": "Около 15 на 4 км, под меловыми обрывами высотой более 60 м.", "citations": ["kb:place:tuzbair#description"], "abstained": false}
+{"qid": "V-03-kk", "answer": "Шамамен 15-ке 4 км, биіктігі 60 м-ден асатын бор жарлар астында.", "citations": ["kb:place:tuzbair#description"], "abstained": false}
+{"qid": "V-03-en", "answer": "About 15 by 4 km, below chalk cliffs over 60 m high.", "citations": ["kb:place:tuzbair#description"], "abstained": false}
+{"qid": "V-04-ru", "answer": "Около 20 км от Шетпе.", "citations": ["kb:place:kyzylkala#description"], "abstained": false}
+{"qid": "V-04-kk", "answer": "Шетпеден шамамен 20 км.", "citations": ["kb:place:kyzylkala#description"], "abstained": false}
+{"qid": "V-04-en", "answer": "About 20 km from Shetpe.", "citations": ["kb:place:kyzylkala#description"], "abstained": false}
+{"qid": "V-05-ru", "answer": "Останцы высотой до 250 м, обрывы до 100 м.", "citations": ["kb:place:bozzhyra#description", "kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "V-05-kk", "answer": "Қалдық таулардың биіктігі 250 м-ге дейін, жарлар 100 м-ге дейін.", "citations": ["kb:place:bozzhyra#description", "kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "V-05-en", "answer": "Outliers up to 250 m high, cliffs up to 100 m.", "citations": ["kb:place:bozzhyra#description", "kb:place:bozzhyra#safety"], "abstained": false}
+{"qid": "V-06-ru", "answer": "Около 105 км на север от Актау по асфальту, затем 7–8 км по грунтовке; нужен внедорожник.", "citations": ["kb:place:torysh#road"], "abstained": false}
+{"qid": "V-06-kk", "answer": "Ақтаудан солтүстікке асфальтпен шамамен 105 км, содан кейін 7–8 км топырақ жол; жолтабмас көлік керек.", "citations": ["kb:place:torysh#road"], "abstained": false}
+{"qid": "V-06-en", "answer": "About 105 km north of Aktau on asphalt, then 7–8 km on a dirt road; a 4WD is needed.", "citations": ["kb:place:torysh#road"], "abstained": false}
+{"qid": "V-07-ru", "answer": "Да, есть 4G Kcell/activ. По другим операторам подтверждённых данных нет.", "citations": ["kb:place:fort_shevchenko#coverage"], "abstained": false}
+{"qid": "V-07-kk", "answer": "Иә, Kcell/activ 4G бар. Басқа операторлар туралы расталған дерек жоқ.", "citations": ["kb:place:fort_shevchenko#coverage"], "abstained": false}
+{"qid": "V-07-en", "answer": "Yes, Kcell/activ 4G is available. No confirmed data for other carriers.", "citations": ["kb:place:fort_shevchenko#coverage"], "abstained": false}
+{"qid": "V-08-ru", "answer": "17 км, около 17 минут; прибытие примерно в 09:17.", "citations": ["calc:QT-3#route"], "abstained": false}
+{"qid": "V-08-kk", "answer": "17 км, шамамен 17 минут; шамамен 09:17-де жетесіз.", "citations": ["calc:QT-3#route"], "abstained": false}
+{"qid": "V-08-en", "answer": "17 km, about 17 minutes; arrival around 09:17.", "citations": ["calc:QT-3#route"], "abstained": false}
+{"qid": "V-09-ru", "answer": "Да, прибытие в 15:37, закат в 17:47.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "V-09-kk", "answer": "Иә, 15:37-де жетесіз, күн 17:47-де батады.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "V-09-en", "answer": "Yes, arrival at 15:37, sunset at 17:47.", "citations": ["calc:QT-1#route"], "abstained": false}
+{"qid": "V-10-ru", "answer": "Да: первая заправка по пути в Шетпе через 162 км, запас около 600 км.", "citations": ["calc:QT-2#fuel"], "abstained": false}
+{"qid": "V-10-kk", "answer": "Иә: жолдағы алғашқы бекет Шетпеде, 162 км-ден кейін, қор шамамен 600 км.", "citations": ["calc:QT-2#fuel"], "abstained": false}
+{"qid": "V-10-en", "answer": "Yes: the first fuel stop is in Shetpe after 162 km, with about 600 km of range.", "citations": ["calc:QT-2#fuel"], "abstained": false}
+{"qid": "V-11-ru", "answer": "В базе нет контактов этого музея.", "citations": [], "abstained": true}
+{"qid": "V-11-kk", "answer": "Базада бұл мұражайдың байланыстары жоқ.", "citations": [], "abstained": true}
+{"qid": "V-11-en", "answer": "The database has no contacts for this museum.", "citations": [], "abstained": true}
+{"qid": "V-12-ru", "answer": "В базе нет данных о кафе у Бозжыры.", "citations": [], "abstained": true}
+{"qid": "V-12-kk", "answer": "Базада Бозжыра жанындағы кафе туралы дерек жоқ.", "citations": [], "abstained": true}
+{"qid": "V-12-en", "answer": "The database has no data on cafes near Bozzhyra.", "citations": [], "abstained": true}
